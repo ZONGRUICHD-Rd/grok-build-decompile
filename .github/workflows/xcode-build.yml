@@ -19,6 +19,9 @@ jobs:
         with:
           xcode-version: '27.0'
 
+      # This workflow intentionally fails when GitHub does not provide Xcode 27.
+      # Do not lower this requirement because the project must target iOS 27.
+
       - name: Build for iOS Simulator
         working-directory: Recovered
         run: |
