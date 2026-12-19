@@ -1,0 +1,82 @@
+/*
+ * Pierre theme overlay loaded by pierre-shell.html.
+ *
+ * Pierre renders into Shadow DOM and supplies its own syntax-highlighting
+ * styles via Shiki — the only thing this stylesheet does is reset the
+ * page so the WebView renders flush against the SwiftUI card with no
+ * margins, and pin the host element to a sensible width on iOS.
+ *
+ * Per the plan: chrome-only. Token colors come from Pierre's Shiki theme,
+ * not from this file.
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  /* Disable iOS Safari's text size auto-adjust which can subtly nudge
+       Pierre's monospace font and confuse the height observer. */
+  -webkit-text-size-adjust: 100%;
+}
+
+:root {
+  /* Force SF Mono for diff code via the standard `ui-monospace` keyword.
+       Pierre's built-in fallback chain (in style.js) lists 'SF Mono'
+       literally first, but that PostScript name isn't always resolvable
+       inside iOS WKWebView — the chain silently falls through to Menlo.
+       `ui-monospace` is the spec keyword that WebKit resolves to SF Mono
+       on Apple platforms (and the platform-equivalent monospaced UI font
+       elsewhere). The custom property crosses shadow DOM boundaries by
+       inheritance, so Pierre's `var(--diffs-font-family, ...)` lookup
+       inside its shadow host picks this up automatically. */
+  --diffs-font-family: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+
+  /* Pin Pierre's diff font size + line height explicitly. These are the
+       same values Pierre uses as its internal fallback today, but pinning
+       them here means a future Pierre upgrade can't silently nudge the
+       size on us — and gives us one place to tune if the iOS card ever
+       wants smaller/larger code. Same shadow-DOM inheritance trick as
+       --diffs-font-family above. */
+  --diffs-font-size: 13px;
+  --diffs-line-height: 20px;
+}
+
+/* Honor the system color preference even if the iOS bridge hasn't yet
+   pushed a theme — avoids a white flash on dark devices. */
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: transparent;
+    color: #e6e6e6;
+  }
+}
+
+#root {
+  width: 100%;
+  overflow: hidden;
+  /* Pierre's table layout will horizontally overflow on long lines.
+       The outer SwiftUI ScrollView owns vertical scrolling; we let the
+       WebView handle horizontal scroll for long lines. */
+}
+
+#pierre-host {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  /* Note: NOT overflow-y: hidden. Pierre's content can have intrinsic
+       height that the shadow host needs to communicate to the SwiftUI
+       layer via ResizeObserver — clipping it here would hide content. */
+}
+
+/* Pierre injects its content via Web Components (`<diffs-…>` custom
+   elements). Custom elements default to `display: inline`, which gives
+   them zero block height even when their shadow DOM has content.
+   Force block layout on every Pierre custom element so the host's
+   intrinsic size matches its shadow content. */
+#pierre-host > * {
+  display: block;
+  width: 100%;
+}

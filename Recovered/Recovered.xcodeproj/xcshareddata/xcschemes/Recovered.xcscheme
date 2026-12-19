@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="1600" version="1.7">
+  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+    <BuildActionEntries>
+      <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A00000000000000000000005" BuildableName="Recovered.app" BlueprintName="Recovered" ReferencedContainer="container:Recovered.xcodeproj"/>
+      </BuildActionEntry>
+    </BuildActionEntries>
+  </BuildAction>
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB"><Testables/></TestAction>
+  <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" debugServiceExtension="internal" allowLocationSimulation="YES">
+    <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A00000000000000000000005" BuildableName="Recovered.app" BlueprintName="Recovered" ReferencedContainer="container:Recovered.xcodeproj"/></BuildableProductRunnable>
+  <EnvironmentVariables>
+      <EnvironmentVariable key="RECOVER_VIEW" value="InboxView" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_DIAGNOSTICS" value="1" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_CANDIDATES" value="0" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_ICON_ORDER" value="0" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_LABEL_ORDER" value="0" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_DRAFT_MODE" value="0" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_WORKSPACES" value="0" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_BRANCHES" value="" isEnabled="YES"/>
+    </EnvironmentVariables>
+  </LaunchAction>
+  <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
+    <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A00000000000000000000005" BuildableName="Recovered.app" BlueprintName="Recovered" ReferencedContainer="container:Recovered.xcodeproj"/></BuildableProductRunnable>
+  </ProfileAction>
+  <AnalyzeAction buildConfiguration="Debug"/>
+  <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+</Scheme>

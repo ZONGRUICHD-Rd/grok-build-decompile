@@ -1,0 +1,41 @@
+name: Build Recovered Xcode project
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Recovered/**'
+      - '.github/workflows/xcode-build.yml'
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: 'latest-stable'
+
+      - name: Build for iOS Simulator
+        working-directory: Recovered
+        run: |
+          xcodebuild \
+            -project Recovered.xcodeproj \
+            -scheme Recovered \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            build | tee xcodebuild.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-xcodebuild-log
+          path: Recovered/xcodebuild.log

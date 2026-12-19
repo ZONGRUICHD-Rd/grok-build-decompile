@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1"
+        />
+        <!--
+            Strict Content Security Policy. The iOS WKWebView's
+            `decidePolicyFor` cancels non-pierre:// navigations as the
+            runtime backstop; this CSP is a defense-in-depth second layer.
+
+            We use the explicit `pierre://app` origin (served by
+            `PierreSchemeHandler` in Swift) rather than `'self'` because
+            `'self'` is unreliable across WebKit versions when the page
+            loads under a non-http(s) scheme. The custom scheme gives us
+            a stable origin and unblocks ESM modules + module workers,
+            which `file://` cannot.
+
+            - default-src                       -> only resources from our bundle
+            - script-src + wasm-unsafe-eval     -> our JS, plus WASM (Shiki engine)
+            - worker-src                        -> the pierre-worker.js bundle
+            - style-src + 'unsafe-inline'       -> Pierre injects inline styles
+            - connect-src 'none'                -> no fetches at all (Pierre is offline)
+            - img-src + data:                   -> data: only, no remote images
+        -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self' pierre://app; script-src 'self' pierre://app 'wasm-unsafe-eval'; worker-src 'self' pierre://app; style-src 'self' pierre://app 'unsafe-inline'; connect-src 'none'; img-src 'self' pierre://app data:; base-uri 'none'; object-src 'none';"
+        />
+        <title>Pierre Diff</title>
+        <link rel="stylesheet" href="pierre-bundle.css" />
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="pierre-bundle.js"></script>
+    </body>
+</html>
