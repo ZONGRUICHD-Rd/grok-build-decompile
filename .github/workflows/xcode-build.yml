@@ -30,7 +30,15 @@ jobs:
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
+            -derivedDataPath DerivedData \
             build | tee xcodebuild.log
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recovered-iOS26-simulator-app
+          path: Recovered/DerivedData/Build/Products/Debug-iphonesimulator/Recovered.app
+          if-no-files-found: error
 
       - name: Upload build log
         if: always()
