@@ -2,6 +2,12 @@ name: Build Recovered Xcode project
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish this build as a stable release instead of a prerelease'
+        required: true
+        type: boolean
+        default: false
   push:
     paths:
       - 'Recovered/**'
@@ -10,6 +16,8 @@ on:
 jobs:
   build:
     runs-on: macos-26
+    permissions:
+      contents: write
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -19,25 +27,34 @@ jobs:
         with:
           xcode-version: '26.6.0'
 
-      - name: Build for iOS Simulator
+      - name: Archive for iOS device SDK
         working-directory: Recovered
         run: |
           xcodebuild \
             -project Recovered.xcodeproj \
             -scheme Recovered \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             -derivedDataPath DerivedData \
-            build | tee xcodebuild.log
+            -archivePath DerivedData/Recovered.xcarchive \
+            archive | tee xcodebuild.log
 
-      - name: Upload simulator app
+      - name: Package IPA
+        working-directory: Recovered
+        run: |
+          rm -rf IPAPayload Recovered.ipa
+          mkdir -p IPAPayload/Payload
+          cp -R DerivedData/Recovered.xcarchive/Products/Applications/Recovered.app IPAPayload/Payload/
+          ditto -c -k --sequesterRsrc --keepParent IPAPayload/Payload Recovered.ipa
+
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Recovered-iOS26-simulator-app
-          path: Recovered/DerivedData/Build/Products/Debug-iphonesimulator/Recovered.app
+          name: Recovered-iOS26-unsigned-ipa
+          path: Recovered/Recovered.ipa
           if-no-files-found: error
 
       - name: Upload build log
@@ -46,3 +63,23 @@ jobs:
         with:
           name: recovered-xcodebuild-log
           path: Recovered/xcodebuild.log
+
+      - name: Publish prerelease or release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_RELEASE: ${{ inputs.publish_release || 'false' }}
+        run: |
+          if [[ "$PUBLISH_RELEASE" == "true" ]]; then
+            TAG="v1.0.${GITHUB_RUN_NUMBER}"
+            gh release create "$TAG" Recovered/Recovered.ipa \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Recovered $TAG" \
+              --generate-notes
+          else
+            TAG="prerelease-${GITHUB_RUN_NUMBER}"
+            gh release create "$TAG" Recovered/Recovered.ipa \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Recovered prerelease ${GITHUB_RUN_NUMBER}" \
+              --notes "Automated unsigned iOS 26 IPA build from GitHub Actions." \
+              --prerelease
+          fi
