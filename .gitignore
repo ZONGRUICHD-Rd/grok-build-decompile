@@ -1,0 +1,12 @@
+# Proprietary app artifacts (kept local only)
+*.ipa
+*.app/
+Payload/
+Grok Build_1.24.1_unpacked/
+symbols_main.txt
+symbols_all.txt
+*.dSYM/
+
+# Local Ghidra projects / logs
+ghidra_proj/
+*.log
