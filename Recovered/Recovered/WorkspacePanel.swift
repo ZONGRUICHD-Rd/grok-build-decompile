@@ -1410,6 +1410,7 @@ private struct WPFProjectEditorSheet: View {
     let existing: WPFProject?
     let allowsWorkspaceSelection: Bool
     let onSave: (UUID, WPFProject) -> Void
+    private let fromInbox: Bool
 
     @State private var workspaceID: UUID
     @State private var name: String
@@ -1425,12 +1426,14 @@ private struct WPFProjectEditorSheet: View {
         initialWorkspaceID: UUID,
         project: WPFProject?,
         allowsWorkspaceSelection: Bool,
+        fromInbox: Bool = false,
         onSave: @escaping (UUID, WPFProject) -> Void
     ) {
         self.workspaces = workspaces
         self.existing = project
         self.allowsWorkspaceSelection = allowsWorkspaceSelection
         self.onSave = onSave
+        self.fromInbox = fromInbox
         self._workspaceID = State(initialValue: initialWorkspaceID)
         self._name = State(initialValue: project?.name ?? "")
         self._localPath = State(initialValue: project?.localPath ?? "")
@@ -1466,6 +1469,7 @@ private struct WPFProjectEditorSheet: View {
 
     private var navigationTitle: String {
         if existing != nil { return "Edit Project" }
+        if fromInbox { return "New Project" }
         return allowsWorkspaceSelection ? "Add Repository" : "Add Project"
     }
 
@@ -1843,7 +1847,7 @@ struct InboxEditor: View {
         if project {
             WPFProjectEditorSheet(workspaces: choices,
                 initialWorkspaceID: choices.first(where: { $0.id.uuidString == selection })?.id ?? choices[0].id,
-                project: nil, allowsWorkspaceSelection: true) { id, value in
+                project: nil, allowsWorkspaceSelection: true, fromInbox: true) { id, value in
                     var items = choices
                     guard let index = items.firstIndex(where: { $0.id == id }) else { return }
                     items[index].projects.append(value)

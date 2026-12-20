@@ -78,7 +78,6 @@ struct CoreInbox: View {
     @State private var search = ""
     @State private var demo = false
     @State private var offline = false
-    @State private var workspaces = ProcessInfo.processInfo.environment["RECOVER_WORKSPACES"] == "1"
 
     var body: some View {
         Group {
@@ -287,7 +286,7 @@ struct CoreInbox: View {
             ComponentBrowser()
         case .customize:
             Form {
-                Section("Show") {
+                Section("Grouping") {
                     Picker("Status", selection: $groupFilter) {
                         Text("All Agents").tag(AgentGroup?.none)
                         ForEach(AgentGroup.allCases, id: \.self) { status in
@@ -297,7 +296,6 @@ struct CoreInbox: View {
                     Toggle("Pinned first", isOn: $pinFirst)
                 }
                 Section("Show") {
-                    Toggle("Workspaces title", isOn: $workspaces)
                     Toggle("Status tiles", isOn: $showTiles)
                     Toggle("Remote Control", isOn: $showRemote)
                     Toggle("Show preview computer", isOn: $demo)
@@ -473,6 +471,7 @@ private struct CoreComposer: View {
     @FocusState private var focused: Bool
     @State private var editing = false
     @State private var callNotice = false
+    @Environment(\.colorScheme) private var palette
     let submit: () -> Void
     @State private var context = false
     @State private var voice = false
@@ -531,11 +530,12 @@ private struct CoreComposer: View {
                 editing = true
                 DispatchQueue.main.async { focused = true }
             } label: {
-                Text("Plan, ask, build...").font(InboxStyle.face(14)).foregroundStyle(.primary.opacity(0.36))
+                Text("Plan, ask, build...").font(InboxStyle.face(14)).tracking(0.14)
+                    .foregroundStyle(palette == .dark ? Color(white: 121.0 / 255) : Color("TextQuaternary"))
                     .lineLimit(1).frame(maxWidth: .infinity, minHeight: 36, alignment: .leading).contentShape(Rectangle())
             }.accessibilityIdentifier("composer.restingTapTarget")
             Button { voice = true } label: {
-                Image(systemName: "mic.fill").font(.system(size: 18, weight: .medium)).frame(width: 36, height: 36)
+                Image(systemName: "mic.fill").font(.system(size: 17, weight: .regular)).frame(width: 36, height: 36)
                     .background(.primary.opacity(0.085), in: Circle())
             }.accessibilityLabel("Dictate").accessibilityIdentifier("composer.recordButton")
             if showWaveform {
@@ -546,7 +546,7 @@ private struct CoreComposer: View {
             }
         }
         .buttonStyle(.plain).foregroundStyle(Color("TextSecondary"))
-        .padding(10).glassEffect(.regular, in: Capsule()).padding(.horizontal, 12)
+        .padding(10).modifier(InboxGlass(shape: Capsule(), interactive: false)).padding(.horizontal, 12)
     }
 
     private var editor: some View {
@@ -682,6 +682,33 @@ private struct ComposerMarkup: ViewModifier {
 
 // 39475 · InboxView.workspaceList / InboxStatusTileGrid / AgentSection.
 // Measurements use points at the 402 × 874 reference size, excluding the system status bar.
+// The reference has a #333333 resting surface over #141414. Keep the native
+// material below the measured dark tint. The light variant follows the OS.
+private struct InboxGlass<S: InsettableShape>: ViewModifier {
+    let shape: S
+    let interactive: Bool
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View {
+        content
+            .background {
+                if scheme == .dark {
+                    shape.fill(LinearGradient(stops: [
+                        .init(color: .white.opacity(0.19), location: 0),
+                        .init(color: .white.opacity(0.118), location: 0.09),
+                        .init(color: .white.opacity(0.118), location: 0.91),
+                        .init(color: .white.opacity(0.16), location: 1)
+                    ], startPoint: .top, endPoint: .bottom))
+                    .overlay {
+                        shape.strokeBorder(LinearGradient(colors: [
+                            .white.opacity(0.23), .white.opacity(0.03), .white.opacity(0.12)
+                        ], startPoint: .top, endPoint: .bottom), lineWidth: 0.6)
+                    }
+                }
+            }
+            .glassEffect(.regular.interactive(interactive), in: shape)
+    }
+}
+
 private enum AgentGroup: String, CaseIterable, Hashable {
     case attention, working, review, read
     var title: String {
@@ -748,8 +775,8 @@ private extension CoreInbox {
                                @ViewBuilder icon: () -> V) -> some View {
         Button(action: action) {
             icon().frame(width: 44, height: 44).contentShape(Circle())
-        }.buttonStyle(.plain).foregroundStyle(Color("TextPrimary"))
-            .glassEffect(.regular.interactive(), in: Circle())
+        }.buttonStyle(.plain).foregroundStyle(Color.primary)
+            .modifier(InboxGlass(shape: Circle(), interactive: true))
             .accessibilityLabel(label).accessibilityIdentifier(id)
     }
 
@@ -779,7 +806,7 @@ private extension CoreInbox {
                 if home {
                     chromeButton("Add Workspace", "inbox.toolbar.addRepo", action: { sheet = .newWorkspace }) {
                         CoreIcon.folderPlus.image(22)
-                    }
+                    }.contextMenu { Button("Workspaces") { sheet = .workspace } }
                 } else {
                     chromeButton("Filter", "inbox.toolbar.filter", action: { sheet = .customize }) {
                         CoreIcon.listFilter.image(22)
@@ -837,7 +864,7 @@ private extension CoreInbox {
     func statusTile(_ group: AgentGroup?, icon: CoreIcon, color: String) -> some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         return NavigationLink(value: group.map(CoreRoute.status) ?? .all) {
-            VStack(alignment: .leading, spacing: 9) {
+            VStack(alignment: .leading, spacing: 8) {
                 if group == .working {
                     ZStack {
                         ForEach(0..<5, id: \.self) { index in
@@ -845,7 +872,7 @@ private extension CoreInbox {
                                 .frame(width: 5, height: 5)
                                 .offset(x: CGFloat([0, 7, 0, -7, 0][index]), y: CGFloat([0, 0, 7, 0, -7][index]))
                         }
-                    }.frame(width: 20, height: 20)
+                    }.frame(width: 19, height: 20).offset(y: -1)
                 } else {
                     icon.image(18).foregroundStyle(Color(color)).frame(width: 18, height: 20)
                 }
@@ -854,9 +881,9 @@ private extension CoreInbox {
                     if let group {
                         Text(String(active.filter { $0.group == group }.count)).foregroundStyle(Color("TextQuaternary"))
                     }
-                }.font(InboxStyle.face(13)).frame(minHeight: 18)
+                }.font(InboxStyle.face(13)).tracking(0.08).frame(minHeight: 18)
             }
-            .padding(.horizontal, 13).padding(.bottom, 12).padding(.top, 12)
+            .padding(.horizontal, 13).padding(.bottom, 11.5).padding(.top, 12)
             .frame(maxWidth: .infinity, minHeight: 108, alignment: .bottomLeading)
             .background(Color("BgElevated"), in: shape)
             .overlay { shape.strokeBorder(Color("BorderTertiary"), lineWidth: 0.5) }
@@ -867,7 +894,7 @@ private extension CoreInbox {
 
     func heading(_ text: String, icon: CoreIcon? = nil, action: @escaping () -> Void = {}) -> some View {
         HStack(spacing: 8) {
-            Text(text).font(InboxStyle.face(12)).foregroundStyle(Color("TextTertiary"))
+            Text(text).font(InboxStyle.face(12)).tracking(0.12).foregroundStyle(Color("TextTertiary")).offset(y: -0.5)
             Spacer()
             if let icon {
                 Button(action: action) {
@@ -879,8 +906,8 @@ private extension CoreInbox {
 
     func directoryLabel(_ text: String, icon: CoreIcon, link: Bool, divider: Bool = true) -> some View {
         HStack(spacing: 12) {
-            icon.image(18).frame(width: 18).foregroundStyle(Color(link ? "IconSecondary" : "IconTertiary"))
-            Text(text).font(InboxStyle.face(13)).lineLimit(1).foregroundStyle(Color(link ? "TextPrimary" : "TextSecondary"))
+            icon.image(18).frame(width: 18).offset(x: 1).foregroundStyle(Color(link ? "IconSecondary" : "IconTertiary"))
+            Text(text).font(InboxStyle.face(13)).tracking(0.08).lineLimit(1).foregroundStyle(Color(link ? "TextPrimary" : "TextSecondary"))
             Spacer(minLength: 6)
             if link { CoreIcon.chevronRight.image(15).foregroundStyle(Color("IconTertiary")).frame(width: 16) }
         }.frame(minHeight: 52).contentShape(Rectangle()).overlay(alignment: .bottom) {
@@ -951,8 +978,10 @@ private extension CoreInbox {
                                 }.frame(minHeight: 20).foregroundStyle(Color("TextTertiary")).contentShape(Rectangle())
                             }
                             if !folded.contains(group) {
-                                ForEach(items.filter { $0.group == group }) { agent in
-                                    agentCell(agent)
+                                VStack(spacing: 0) {
+                                    ForEach(items.filter { $0.group == group }) { agent in
+                                        agentCell(agent)
+                                    }
                                 }
                             }
                         }
@@ -976,7 +1005,7 @@ private extension CoreInbox {
             HStack(alignment: .top, spacing: 10) {
                 Circle().fill(Color("BorderTertiary")).frame(width: 9, height: 9).frame(width: 22, height: 18)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(agent.title).font(InboxStyle.face(13)).foregroundStyle(Color("TextPrimary")).lineLimit(1)
+                    Text(agent.title).font(InboxStyle.face(13)).tracking(0.06).foregroundStyle(Color("TextPrimary")).lineLimit(1)
                         .frame(minHeight: 18)
                     if agent.group == .review {
                         HStack(spacing: 6) {
@@ -984,12 +1013,12 @@ private extension CoreInbox {
                             Text("Open").font(InboxStyle.face(12)).foregroundStyle(Color("TextTertiary"))
                         }.frame(minHeight: 16)
                     } else {
-                        Text("No Changes").font(InboxStyle.face(12)).foregroundStyle(Color("TextQuaternary"))
+                        Text("No Changes").font(InboxStyle.face(12)).tracking(0.12).foregroundStyle(Color("TextQuaternary"))
                             .frame(minHeight: 16)
                     }
                 }
                 Spacer(minLength: 0)
-            }.frame(minHeight: 69).contentShape(Rectangle())
+            }.padding(.top, 3).frame(minHeight: 70.5).contentShape(Rectangle())
                 .overlay(alignment: .bottom) {
                     Rectangle().fill(Color("BorderTertiary")).frame(height: 0.5).padding(.leading, 32)
                 }
