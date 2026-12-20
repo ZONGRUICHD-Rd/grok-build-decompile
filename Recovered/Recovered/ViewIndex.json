@@ -1,0 +1,5073 @@
+[
+  {
+    "module": "cursor_ios",
+    "name": "AcceptComposerImageDropsModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AcknowledgementDetailView",
+    "getter": "0x100dd3c9c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AcknowledgementsView",
+    "getter": "0x100dd2f50",
+    "children": [
+      "AcknowledgementDetailView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ActionRequiredChecksRow",
+    "getter": null,
+    "children": [
+      "ContainedIcon",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ActionRow",
+    "getter": null,
+    "children": [
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ActivityShareSheet",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "AdaptiveInlineMediaFrame",
+    "getter": "0x1018d7d8c",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "AdaptiveSheetNavigationStack",
+    "getter": "0x101b1e6c8",
+    "children": [
+      "AdaptiveSheetPresentation",
+      "AdaptiveSheetRootChrome"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "AdaptiveSheetPresentation",
+    "getter": null,
+    "children": [
+      "SheetWindowSizeClassReader",
+      "VerticalOnlySheetPanInstaller"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "AdaptiveSheetRootChrome",
+    "getter": "0x101b1ed44",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AddWorkspaceSheet",
+    "getter": "0x10080c228",
+    "children": [
+      "BlockerActionPresenters",
+      "EmptyStateView",
+      "GitHubRepoAccessNote",
+      "InlineLoadingRow",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "WorkspaceFolderCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentActionMenu",
+    "getter": "0x100816fd0",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentCell",
+    "getter": "0x10081aefc",
+    "children": [
+      "AgentLeadingIcon",
+      "AgentListRowHighlightModifier",
+      "AgentMachineBadgeView",
+      "AgentRowTimestamp",
+      "AgentStatusGlyph",
+      "AgentStatusView",
+      "AgentThumbnail",
+      "AgentVoiceCallChip",
+      "HoverFadingDivider",
+      "RuntimeLocationIcon",
+      "TruncationFadeModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentChatView",
+    "getter": "0x100e04bec",
+    "children": [
+      "AgentConversationView",
+      "ConversationReadCursorObserver",
+      "ConversationStoreScenePhaseObserver",
+      "SideChatStatusObserver"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentConversationView",
+    "getter": "0x100839aac",
+    "children": [
+      "ChatBottomBlur",
+      "ChatLoadingPlaceholder",
+      "ChatMessageList",
+      "ChatTableOfContentsOverlay",
+      "ComposerHost",
+      "ConversationLoadingOverlay",
+      "FloatingComposerContextRegistration",
+      "NavigationTransitionAnchor",
+      "QuestionnaireContent",
+      "ReadOnlyScrollToLatestDock",
+      "StartupWarningCard",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentDetailView",
+    "getter": "0x100ede778",
+    "children": [
+      "AgentConversationView",
+      "ConversationReadCursorObserver",
+      "ConversationStoreScenePhaseObserver",
+      "SideChatStatusObserver"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentInspectorDemosGrid",
+    "getter": "0x10087fa80",
+    "children": [
+      "ArtifactThumbnailTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentInspectorHeader",
+    "getter": "0x10087d0fc",
+    "children": [
+      "CircleIconButton",
+      "CircleIconDisc",
+      "CopyableMetadataValueModifier",
+      "ProjectWorkerActivityIcon"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentInspectorPanel",
+    "getter": null,
+    "children": [
+      "AgentInspectorDemosGrid",
+      "AgentInspectorHeader",
+      "AgentInspectorPullRequestRow",
+      "CopyableMetadataValueModifier",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "ProjectPeopleSection"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentInspectorPullRequestRow",
+    "getter": "0x10087ed34",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentLeadingIcon",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "WorkingDotsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentListRowBackground",
+    "getter": null,
+    "children": [
+      "AgentRowSelectionBackground"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentListRowHighlightModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentMachineBadgeView",
+    "getter": "0x100964480",
+    "children": [
+      "RuntimeLocationIcon"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentMetadataSheet",
+    "getter": "0x10089d198",
+    "children": [
+      "AgentInspectorPanel"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentModelIndicator",
+    "getter": "0x100b75d28",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentPreviewCard",
+    "getter": "0x1008ae298",
+    "children": [
+      "MarkdownText",
+      "SkeletonBar"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentRowSelectionBackground",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentRowTimestamp",
+    "getter": "0x1008b0414",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentSection",
+    "getter": "0x1008b1750",
+    "children": [
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentStatusGlyph",
+    "getter": "0x1008b8fa0",
+    "children": [
+      "ChecksProgressRing",
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentStatusView",
+    "getter": null,
+    "children": [
+      "AgentStatusGlyph",
+      "Diff",
+      "PlanReadyLabel",
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentThumbnail",
+    "getter": null,
+    "children": [
+      "ArtifactImageView",
+      "DesktopPreviewTitleBar",
+      "Diff",
+      "DiffStatBlocks",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentTile",
+    "getter": "0x1008c5770",
+    "children": [
+      "AgentStatusView",
+      "AgentThumbnail"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentTileRow",
+    "getter": null,
+    "children": [
+      "AgentTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentVoiceCallChip",
+    "getter": "0x1008c9b4c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentsSidebarView",
+    "getter": "0x100e11f64",
+    "children": [
+      "AgentCell",
+      "AgentLeadingIcon",
+      "AgentListRowHighlightModifier",
+      "AvatarView",
+      "CursorIconView",
+      "InboxLoadMoreRow",
+      "InlineLoadingRow",
+      "ProjectIdentityIcon",
+      "ProjectInviteBadge",
+      "ProjectSectionHeaderContextMenu",
+      "TruncationFadeModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentsSplitView",
+    "getter": "0x100e5f03c",
+    "children": [
+      "BlockingCommunicationPanel",
+      "ConfigurableSheetHostModifier",
+      "HingeSeamModifier",
+      "ProjectInvitePresentation",
+      "SourceFilterRefetchModifier",
+      "SubmissionErrorAlert"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AgentsView",
+    "getter": "0x100ef7528",
+    "children": [
+      "AcceptComposerImageDropsModifier",
+      "AgentCell",
+      "AgentSection",
+      "AgentTileRow",
+      "EmptyStateView",
+      "FilterPillBar",
+      "FloatingComposerContextRegistration",
+      "InboxLoadMoreRow",
+      "LivingDotsBackground",
+      "ScmSetupEmptyState",
+      "SectionHeader",
+      "ViewTitle"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppDisabledSwitchTeamButton",
+    "getter": "0x100ae12d8",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppDisabledView",
+    "getter": null,
+    "children": [
+      "AppDisabledSwitchTeamButton",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppIconPickerRow",
+    "getter": "0x1001e2c84",
+    "children": [
+      "AppIconPickerSheet",
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppIconPickerSheet",
+    "getter": null,
+    "children": [
+      "AppIconTile",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppIconPreviewImage",
+    "getter": "0x1001e5f20",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AppIconTile",
+    "getter": "0x1001e5288",
+    "children": [
+      "AppIconPreviewImage"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ApprovalRequirementRow",
+    "getter": null,
+    "children": [
+      "ContainedIcon",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ArtifactCarousel",
+    "getter": "0x100ae3160",
+    "children": [
+      "ArtifactThumbnailTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ArtifactGalleryView",
+    "getter": "0x100ae5ac0",
+    "children": [
+      "MediaLightbox"
+    ]
+  },
+  {
+    "module": "ArtifactMedia",
+    "name": "ArtifactImageView",
+    "getter": null,
+    "children": [
+      "ArtifactMediaImage"
+    ]
+  },
+  {
+    "module": "ArtifactMedia",
+    "name": "ArtifactMediaImage",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "ArtifactMedia",
+    "name": "ArtifactPlayBadge",
+    "getter": null,
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "ArtifactMedia",
+    "name": "ArtifactThumbnailTile",
+    "getter": null,
+    "children": [
+      "ArtifactMediaImage",
+      "ArtifactPlayBadge",
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "ArtifactMedia",
+    "name": "ArtifactVideoSplashImage",
+    "getter": null,
+    "children": [
+      "ArtifactMediaImage"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AssistantReplyRow",
+    "getter": null,
+    "children": [
+      "MarkdownText",
+      "MessageReactionsRow",
+      "ReplyCopyButton",
+      "TurnEndedAtLabel"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AttachmentTile",
+    "getter": "0x100ae7378",
+    "children": [
+      "ArtifactPlayBadge"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AuthenticatedRootView",
+    "getter": "0x1000a3d74",
+    "children": [
+      "AuthenticationView",
+      "ContentView",
+      "TeamResolutionLoadingView",
+      "TeamSwitchingOverlay"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "AuthenticationView",
+    "getter": "0x1001bc0e0",
+    "children": [
+      "CursorButton",
+      "IntuneSignInDetails",
+      "LivingDotsBackground"
+    ]
+  },
+  {
+    "module": "Avatars",
+    "name": "AvatarView",
+    "getter": "0x1018875d0",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BlockerActionPresenters",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BlockingCommunicationPanel",
+    "getter": null,
+    "children": [
+      "BlockerActionPresenters",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BlurFadeTransition",
+    "getter": null,
+    "children": [
+      "BlurFadeTransition"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "BlurTransitionModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BranchPickerContent",
+    "getter": "0x100b2be9c",
+    "children": [
+      "EmptyStateView",
+      "InlineLoadingRow",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BranchPickerSheet",
+    "getter": "0x100b2af30",
+    "children": [
+      "BranchPickerContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BuyCreditsAddressField",
+    "getter": "0x100b3d28c",
+    "children": [
+      "SelectableAddressText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BuyCreditsOnWebNotice",
+    "getter": null,
+    "children": [
+      "BuyCreditsAddressField"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "BuyCreditsSheet",
+    "getter": "0x100b31628",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CameraImagePicker",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "CardToolbar",
+    "getter": "0x101ab0900",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CardToolbarTitle",
+    "getter": "0x101ab020c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatAttachmentTile",
+    "getter": "0x100acdac0",
+    "children": [
+      "AttachmentTile",
+      "ChatImageActionsModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatBottomBackdropBlur",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatBottomBandSurface",
+    "getter": "0x1009858f8",
+    "children": [
+      "ChatBottomBackdropBlur"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatBottomBlur",
+    "getter": null,
+    "children": [
+      "ChatBottomBandSurface"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatCellActionButton",
+    "getter": "0x100a491e8",
+    "children": [
+      "ChatCellControlButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatCellControlButton",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatCellTapArea",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatEndCard",
+    "getter": "0x1009a7490",
+    "children": [
+      "ConversationCard",
+      "ConversationCardOverflowRow",
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatEventLine",
+    "getter": "0x1009abc98",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatHistorySkeleton",
+    "getter": null,
+    "children": [
+      "SkeletonTurn"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatImageActionsModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatImageMenu",
+    "getter": "0x100af7194",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatImageViewer",
+    "getter": "0x100af7938",
+    "children": [
+      "MediaLightbox"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatLayoutView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatLoadingPlaceholder",
+    "getter": "0x1009b6f80",
+    "children": [
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatMessageList",
+    "getter": "0x1009cec44",
+    "children": [
+      "BlockerActionPresenters",
+      "ChatLayoutView",
+      "ChatSubagentNavigation",
+      "MessageReactionLiftHost",
+      "VoiceCallFeedbackSheetHost"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatRowContent",
+    "getter": "0x1009ea234",
+    "children": [
+      "AssistantReplyRow",
+      "ChatEndCard",
+      "ChatEventLine",
+      "ConversationTerminalErrorView",
+      "EarlierTurnsRow",
+      "EnvSetupActionsCard",
+      "LiveWorkedSection",
+      "McpAuthCard",
+      "MessageReactionsRow",
+      "PlanBuildBubble",
+      "ProjectCoordinatorStatusRow",
+      "QuestionnaireAnswerCard",
+      "QuickActionBubble",
+      "SendMessageCardView",
+      "ServerNoticeRow",
+      "ShinyText",
+      "SimulatedContextRow",
+      "SubagentCard",
+      "TodoCard",
+      "ToolCallRow",
+      "ToolStatusLine",
+      "UserMessageBubble",
+      "VoiceCallCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatScrollToLatestButton",
+    "getter": "0x100a135c4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatSelectionChip",
+    "getter": "0x100ace078",
+    "children": [
+      "Chip"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatSubagentNavigation",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChatTableOfContentsOverlay",
+    "getter": "0x100a17e34",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "CheckDetailView",
+    "getter": "0x1016faa08",
+    "children": [
+      "CursorButton",
+      "MarkdownText",
+      "MenuCell",
+      "MenuSection",
+      "PaddedDivider",
+      "StatusPill"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ChecksProgressRing",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ChecksSandbox",
+    "getter": "0x1017023f0",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ChecksView",
+    "getter": "0x1017064dc",
+    "children": [
+      "EmptyStateView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "Chip",
+    "getter": "0x100aec9b4",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ChipScrollRowModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "CircleIconButton",
+    "getter": "0x101ab5258",
+    "children": [
+      "CircleIconDisc"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CircleIconDisc",
+    "getter": "0x101ab57dc",
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "CodeBlockView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "CommentInput",
+    "getter": "0x1012ea8b8",
+    "children": [
+      "CommentMarker"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "CommentMarker",
+    "getter": "0x1012d32cc",
+    "children": []
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "CommentMarkersOverlay",
+    "getter": "0x1012d4b20",
+    "children": [
+      "DraggableCommentMarker"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "CommerceUnifyFinishingView",
+    "getter": "0x1010557c4",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "AuthenticatedWebView",
+    "name": "CommerceWebviewOverlayBackButton",
+    "getter": "0x100fa2b48",
+    "children": []
+  },
+  {
+    "module": "AuthenticatedWebView",
+    "name": "CommerceWebviewPaywallRepresentable",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "AuthenticatedWebView",
+    "name": "CommerceWebviewPaywallView",
+    "getter": null,
+    "children": [
+      "CommerceUnifyFinishingView",
+      "CommerceWebviewOverlayBackButton",
+      "CommerceWebviewPaywallRepresentable",
+      "CursorButton",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "CommitsView",
+    "getter": "0x10170de30",
+    "children": [
+      "DiscussionDaySectionsList",
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CommunicationContent",
+    "getter": "0x100b3b46c",
+    "children": [
+      "BuyCreditsOnWebNotice",
+      "CommunicationDismissButton",
+      "CommunicationHeader",
+      "CursorButton",
+      "CursorIconView",
+      "RetryCountdownLabel"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CommunicationDismissButton",
+    "getter": "0x100b49f60",
+    "children": [
+      "CursorIconButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CommunicationHeader",
+    "getter": "0x100b48fcc",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "CompactReadyRow",
+    "getter": "0x101825fd8",
+    "children": [
+      "ReviewerFacepile",
+      "SuccessCheckBadge"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "Composer",
+    "getter": "0x100b4ffe0",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "AgentModelIndicator",
+      "AttachmentTile",
+      "Chip",
+      "ChipScrollRowModifier",
+      "ComposerAgentMentionMenu",
+      "ComposerAppearanceModifier",
+      "ComposerAttachmentsView",
+      "ComposerCatalogObserversModifier",
+      "ComposerDraftObserversModifier",
+      "ComposerFeedbackModifier",
+      "ComposerFocusAndSheetObserversModifier",
+      "ComposerLiveTranscriptCaption",
+      "ComposerOsPill",
+      "ComposerRecoveryControls",
+      "ComposerRootSheetsModifier",
+      "ComposerSlashCatalogLifecycleModifier",
+      "ComposerSlashPillBar",
+      "ComposerStartupTasksModifier",
+      "ComposerSubmitButton",
+      "ComposerUsageReadout",
+      "CursorIconView",
+      "CursorTextButton",
+      "ModelsSheet",
+      "OsPickerSheet",
+      "PasteAwareTextView",
+      "PlanUsageView",
+      "RecordingTranscriptBridge",
+      "RemoteControlStatusDot",
+      "RepoPickerSheet",
+      "RuntimeSheet",
+      "SpokenTextDraftBridge",
+      "UnifiedComposerContextSheet"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerAccessory",
+    "getter": "0x100b91430",
+    "children": [
+      "ChatScrollToLatestButton",
+      "PlanTrayCard",
+      "QuickActionBar",
+      "VoiceCallReturnChip"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerAgentMentionMenu",
+    "getter": "0x100b97d40",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerAppearanceModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerAttachmentsView",
+    "getter": "0x100b9d914",
+    "children": [
+      "AttachmentTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerCatalogObserversModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerDraftObserversModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerFeedbackModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerFocusAndSheetObserversModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerHost",
+    "getter": "0x100ba37e0",
+    "children": [
+      "Composer",
+      "ComposerAccessory",
+      "ComposerHostBar",
+      "ComposerStack",
+      "ReadOnlyScrollToLatestDock",
+      "SafeAreaBarDriftHealer",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerHostBar",
+    "getter": "0x100baa964",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerLiveTranscriptCaption",
+    "getter": "0x100bb3c8c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerOsPill",
+    "getter": "0x100bb5380",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerRecoveryControls",
+    "getter": "0x100bd3238",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerRootSheetsModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerSlashCatalogLifecycleModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerSlashPillBar",
+    "getter": "0x100bd4700",
+    "children": [
+      "ChipScrollRowModifier",
+      "CircleIconButton",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerStack",
+    "getter": "0x100bd657c",
+    "children": [
+      "VoiceCallCardSlot"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerStartupTasksModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerSubmitButton",
+    "getter": "0x100bdb878",
+    "children": [
+      "ComposerVoiceCallGlyph",
+      "DictationReadout",
+      "DictationStopGlyph"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerTray",
+    "getter": "0x100be5b50",
+    "children": [
+      "BlockerActionPresenters",
+      "CommunicationContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerUsageReadout",
+    "getter": "0x100be9cbc",
+    "children": [
+      "CursorTextButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComposerVoiceCallGlyph",
+    "getter": "0x100be1fa4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComputerUseCursorView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ComputerUseReplayView",
+    "getter": "0x100a248c4",
+    "children": [
+      "ComputerUseCursorView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ConditionalPointerHoverModifier",
+    "getter": null,
+    "children": [
+      "PointerHoverHighlightModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConfigurableSheetCoverageProbe",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConfigurableSheetHero",
+    "getter": "0x10040b0d0",
+    "children": [
+      "SkeletonBar"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConfigurableSheetHostModifier",
+    "getter": null,
+    "children": [
+      "ConfigurableSheetCoverageProbe"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConfigurableSheetView",
+    "getter": "0x1004092a4",
+    "children": [
+      "CircleIconButton",
+      "ConfigurableSheetHero",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ConfirmUntrustedMarkdownLinksModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConnectSourceControlSheet",
+    "getter": "0x100f1300c",
+    "children": [
+      "ScmSetupEmptyState"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ContainedIcon",
+    "getter": "0x101ab9270",
+    "children": [
+      "ContainedIconChip",
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ContainedIconChip",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ContentView",
+    "getter": "0x10005a754",
+    "children": [
+      "AgentsSplitView",
+      "InboxView",
+      "RemoteControlNuxPresenter",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ContextSheetFeedbackOverlay",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationCard",
+    "getter": "0x100afb534",
+    "children": [
+      "CardToolbar",
+      "CardToolbarTitle",
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationCardCollapseRow",
+    "getter": "0x100afc9f8",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationCardOverflowRow",
+    "getter": "0x100afc1b0",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationLoadingInstaller",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationLoadingOverlay",
+    "getter": "0x1008cfc90",
+    "children": [
+      "ConversationLoadingInstaller"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationReadCursorObserver",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationStoreScenePhaseObserver",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ConversationTerminalErrorView",
+    "getter": "0x100a33474",
+    "children": [
+      "BuyCreditsOnWebNotice",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CopyableMetadataValueModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CreateRepoSheet",
+    "getter": "0x100beacfc",
+    "children": [
+      "MultipleChoiceOption"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "CropOverlay",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorButton",
+    "getter": null,
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorCheckmarkIcon",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "CursorContentBlockView",
+    "getter": null,
+    "children": [
+      "VisualizationBlockView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorIconButton",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorIconView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorTextButton",
+    "getter": null,
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "CursorToolbarItem",
+    "getter": null,
+    "children": [
+      "HoverEffectHost"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CustomizeSheet",
+    "getter": "0x1008e4a84",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "CyclingRepoCellView",
+    "getter": "0x100b07b2c",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DeepLinkedPullRequestReviewView",
+    "getter": null,
+    "children": [
+      "PullRequestReviewDestinationView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "DelayedPressScaleContent",
+    "getter": "0x101af6488",
+    "children": [
+      "InheritedPointerHoverModifier"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "DelayedPressScaleStyle",
+    "getter": null,
+    "children": [
+      "DelayedPressScaleContent"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "DelayedSpinner",
+    "getter": "0x101ac7484",
+    "children": [
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "DeleteAccountRow",
+    "getter": "0x100dd91c8",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DeploymentsList",
+    "getter": null,
+    "children": [
+      "ElevatedCard",
+      "ListItem",
+      "OutcomeStatusIndicator",
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "DesktopPreviewTitleBar",
+    "getter": "0x1008bdb78",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "DictationReadout",
+    "getter": "0x100be0ee0",
+    "children": [
+      "WaveformBarsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "DictationStopGlyph",
+    "getter": "0x100be165c",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "Diff",
+    "getter": "0x101ac9cf8",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "DiffStatBlocks",
+    "getter": "0x1008be054",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionAvatarColumn",
+    "getter": "0x10171a860",
+    "children": [
+      "OverlayedAvatar"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionCommandeeredRow",
+    "getter": "0x101730fdc",
+    "children": [
+      "DiscussionAvatarColumn"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionCommentHeader",
+    "getter": "0x10171b7e0",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionCommentView",
+    "getter": "0x10171e08c",
+    "children": [
+      "ConfirmUntrustedMarkdownLinksModifier",
+      "CursorButton",
+      "DiscussionAvatarColumn",
+      "DiscussionCommentHeader",
+      "DiscussionManagedActionButtons",
+      "DiscussionThreadRowDivider",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionCommitRow",
+    "getter": "0x10172554c",
+    "children": [
+      "Diff",
+      "DiscussionAvatarColumn",
+      "DiscussionCommentHeader",
+      "DiscussionThreadRowDivider"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionDayColumn",
+    "getter": null,
+    "children": [
+      "DiscussionDayHeader",
+      "DiscussionGroupColumn"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionDayHeader",
+    "getter": "0x101726960",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionDaySectionsList",
+    "getter": "0x10172d114",
+    "children": [
+      "DiscussionDayColumn"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionGroupColumn",
+    "getter": "0x10172ff70",
+    "children": [
+      "DiscussionItemRow"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionItemRow",
+    "getter": null,
+    "children": [
+      "DiscussionCommandeeredRow",
+      "DiscussionCommitRow",
+      "DiscussionReviewRow",
+      "DiscussionThreadRow",
+      "DiscussionTopLevelCommentRow",
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionManagedActionButtons",
+    "getter": null,
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionRepliesSheet",
+    "getter": "0x1017285e8",
+    "children": [
+      "DiscussionCommentView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionReviewRow",
+    "getter": null,
+    "children": [
+      "DiscussionCommentView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionSection",
+    "getter": null,
+    "children": [
+      "DiscussionDaySectionsList",
+      "EmptyStateView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionSnippet",
+    "getter": "0x101734298",
+    "children": [
+      "ElevatedCard",
+      "FileCardHeader",
+      "NativeDiffRenderer"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionThreadRow",
+    "getter": "0x101735d18",
+    "children": [
+      "CursorIconView",
+      "DiscussionCommentView",
+      "DiscussionSnippet"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionThreadRowDivider",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "DiscussionTopLevelCommentRow",
+    "getter": "0x101738638",
+    "children": [
+      "DiscussionCommentView"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "DraggableCommentMarker",
+    "getter": "0x1012d3d8c",
+    "children": [
+      "CommentMarker"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "DrawingOverlay",
+    "getter": "0x1012c4b60",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "EarlierTurnsRow",
+    "getter": "0x1009f0740",
+    "children": [
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "EdgeFadeScrollView",
+    "getter": "0x101acb738",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "EditDiffStatsBadge",
+    "getter": "0x1009f6b78",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "EditProjectSheet",
+    "getter": "0x1008ed760",
+    "children": [
+      "MenuCell",
+      "ProjectColorSwatches",
+      "ProjectIdentityHero"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ElevatedCard",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "EmptyStateView",
+    "getter": null,
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "EnabledAppRootView",
+    "getter": null,
+    "children": [
+      "AuthenticatedRootView",
+      "ForceUpdateRootModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "EnvSetupActionsCard",
+    "getter": "0x100a35e2c",
+    "children": [
+      "ActionRow",
+      "ConversationCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ExecApprovalContent",
+    "getter": "0x100dbfc34",
+    "children": [
+      "CursorButton",
+      "CursorIconView",
+      "HostAskFooter",
+      "HostInteractionSheetFrame"
+    ]
+  },
+  {
+    "module": "Avatars",
+    "name": "Facepile",
+    "getter": "0x10188a688",
+    "children": [
+      "AvatarView",
+      "Pile"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "FailingChecksList",
+    "getter": null,
+    "children": [
+      "ListItem",
+      "OutcomeStatusIndicator",
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FeedbackOverlayModifier",
+    "getter": null,
+    "children": [
+      "FeedbackPill"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FeedbackPill",
+    "getter": "0x101acfa84",
+    "children": [
+      "FeedbackView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FeedbackView",
+    "getter": "0x101ad5290",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardDisclosureChevron",
+    "getter": "0x101adac20",
+    "children": [
+      "CursorIconButton"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardGeneratedBadge",
+    "getter": "0x101adcacc",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardHairline",
+    "getter": "0x101ad6a00",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardHeader",
+    "getter": "0x101ad6ec0",
+    "children": [
+      "CursorIconView",
+      "Diff",
+      "FileCardDisclosureChevron",
+      "FileCardGeneratedBadge",
+      "FileCardHairline",
+      "FileCardHeaderLabel",
+      "FileCardMenu"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardHeaderLabel",
+    "getter": null,
+    "children": [
+      "EdgeFadeScrollView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FileCardMenu",
+    "getter": "0x101adb1f8",
+    "children": [
+      "CursorIconView",
+      "PointerHoverHighlightModifier"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "FileDetailsPlaceholder",
+    "getter": "0x101738ee4",
+    "children": [
+      "ElevatedCard",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "FileSection",
+    "getter": "0x10173acf4",
+    "children": [
+      "CursorTextButton",
+      "FileCardHairline",
+      "FileDetailsPlaceholder",
+      "LazyNativeDiffSectionBody",
+      "ReviewDiffCard",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "FileSectionSkeleton",
+    "getter": "0x101742738",
+    "children": [
+      "CursorIconView",
+      "FileCardHairline",
+      "SectionHeader",
+      "SkeletonBar"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "FilterDetailSheet",
+    "getter": "0x1008f2620",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "FilterPillBar",
+    "getter": "0x101ade960",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "FilterPillHeaderBackground",
+    "getter": "0x101ae3908",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "FilterPillHeaderModifier",
+    "getter": null,
+    "children": [
+      "FilterPillHeaderBackground"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "FloatingComposerContextRegistration",
+    "getter": null,
+    "children": [
+      "ScreenSideInsetReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "FloatingComposerModifier",
+    "getter": null,
+    "children": [
+      "Composer",
+      "ComposerAccessory",
+      "ComposerStack",
+      "SafeAreaBarDriftHealer",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ForceUpdateRootModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ForceUpdateSheet",
+    "getter": "0x100afe3e4",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "FullTextView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "GameOfLifeMetalView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "GitHubRepoAccessNote",
+    "getter": "0x100c508d8",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "GothicFontModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "GradientMask",
+    "getter": "0x101aef224",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "GradientMaskModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "HighlightedCodeBlock",
+    "getter": "0x1018b5b60",
+    "children": [
+      "CodeBlockView",
+      "CursorIconView",
+      "FileCardHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "HingeSeamModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "HostAskFooter",
+    "getter": "0x100dc5eac",
+    "children": []
+  },
+  {
+    "module": "Questionnaire",
+    "name": "HostInteractionSheetFrame",
+    "getter": "0x101a9c1f4",
+    "children": [
+      "AdaptiveSheetNavigationStack"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "HoverEffectHost",
+    "getter": "0x101af3844",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "HoverFadingDivider",
+    "getter": "0x101b28b64",
+    "children": [
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "IAPPaywallView",
+    "getter": "0x10106f628",
+    "children": [
+      "CursorButton",
+      "PlanCard",
+      "PurchaseSuccessView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "IconColorPickerSheet",
+    "getter": "0x100b02d00",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InAppSwitchPromptModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxLoadMoreRow",
+    "getter": "0x1008b3bb0",
+    "children": [
+      "AgentListRowHighlightModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxOverviewAgentList",
+    "getter": "0x100eb9aa8",
+    "children": [
+      "AcceptComposerImageDropsModifier",
+      "AgentCell",
+      "AgentSection",
+      "EmptyStateView",
+      "FloatingComposerContextRegistration",
+      "InboxLoadMoreRow",
+      "MotionAwareProgressView",
+      "ViewTitle"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxOverviewComposerHost",
+    "getter": "0x100eb791c",
+    "children": [
+      "FloatingComposerModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxOverviewDestinationView",
+    "getter": "0x100eb5be4",
+    "children": [
+      "AgentDetailView",
+      "InboxOverviewAgentList",
+      "InboxOverviewComposerHost",
+      "RemoteControlConversationView",
+      "RemoteControlDestinationView",
+      "RemoteControlSessionListView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxOverviewPane",
+    "getter": "0x100ea7d8c",
+    "children": [
+      "AcceptComposerImageDropsModifier",
+      "EmptyStateView",
+      "FloatingComposerContextRegistration",
+      "FloatingComposerModifier",
+      "InboxProjectsSection",
+      "InboxRemoteControlRefresh",
+      "InboxRemoteControlRows",
+      "InboxStatusTileGrid",
+      "InlineLoadingRow",
+      "MenuCell",
+      "NavigationPopProgressObserver",
+      "ProjectInvitePresentation",
+      "RemoteControlRevokeAlerts",
+      "SectionHeader",
+      "ViewTitle",
+      "WorkspaceFolderCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxProjectsSection",
+    "getter": "0x1008f7e68",
+    "children": [
+      "AgentCell",
+      "CursorIconView",
+      "MenuCell",
+      "ProjectInviteRow",
+      "ProjectSectionHeaderContextMenu",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxRemoteControlRefresh",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxRemoteControlRows",
+    "getter": "0x100f15134",
+    "children": [
+      "CursorIconButton",
+      "InlineLoadingRow",
+      "MenuCell",
+      "RemoteControlComputerCell",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxStatusTileGrid",
+    "getter": null,
+    "children": [
+      "InboxTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxTile",
+    "getter": "0x100f1fc74",
+    "children": [
+      "CursorIconView",
+      "WorkingDotsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxView",
+    "getter": "0x100f2c5f0",
+    "children": [
+      "AcceptComposerImageDropsModifier",
+      "AddWorkspaceSheet",
+      "AvatarView",
+      "BlockingCommunicationPanel",
+      "ConfigurableSheetHostModifier",
+      "FloatingComposerContextRegistration",
+      "FloatingComposerModifier",
+      "InboxProjectsSection",
+      "InboxRemoteControlRefresh",
+      "InboxRemoteControlRows",
+      "InboxStatusTileGrid",
+      "InboxWorkspaceFooterRowView",
+      "InlineLoadingRow",
+      "MenuCell",
+      "NavigationPopProgressObserver",
+      "ProjectInvitePresentation",
+      "ProjectsArrivalAnimation",
+      "RemoteControlRevokeAlerts",
+      "ScmSetupEmptyState",
+      "SearchSheet",
+      "SectionHeader",
+      "SubmissionErrorAlert",
+      "UserProfileSheet",
+      "ViewTitle",
+      "WorkspaceFolderCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "InboxWorkspaceFooterRowView",
+    "getter": "0x100f146a0",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "IncludedUsageRow",
+    "getter": "0x100d60f0c",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "InheritedPointerHoverModifier",
+    "getter": null,
+    "children": [
+      "ConditionalPointerHoverModifier"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineArtifactImageTile",
+    "getter": "0x1018f10e0",
+    "children": [
+      "AdaptiveInlineMediaFrame",
+      "ArtifactMediaImage",
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineArtifactVideoTile",
+    "getter": "0x1018de65c",
+    "children": [
+      "ArtifactMediaImage",
+      "ArtifactPlayBadge",
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "InlineLoadingRow",
+    "getter": null,
+    "children": [
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineRemoteImageTile",
+    "getter": "0x1018e08c8",
+    "children": [
+      "AdaptiveInlineMediaFrame",
+      "ArtifactMediaImage",
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineRemoteSizedImage",
+    "getter": "0x1018eed74",
+    "children": [
+      "ArtifactMediaImage",
+      "CursorIconView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineTextReferenceCard",
+    "getter": "0x1018bc7c8",
+    "children": [
+      "ElevatedCard",
+      "FileCardHairline",
+      "FileCardHeader",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "InlineVisualizationPlaceholderCard",
+    "getter": "0x1018c11e8",
+    "children": [
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "IntuneEnrollmentGateView",
+    "getter": "0x1001f09d8",
+    "children": [
+      "CursorButton",
+      "IntuneSignInDetails"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "IntuneSettingsSection",
+    "getter": null,
+    "children": [
+      "MenuCell",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "IntuneSignInDetails",
+    "getter": "0x1001f2d88",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "LandscapeRotationGateModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "LaneBadge",
+    "getter": "0x101aff1f0",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "LazyNativeDiffSectionBody",
+    "getter": "0x10173ef00",
+    "children": [
+      "ReviewDiffBody"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "LegacyIAPManagementView",
+    "getter": "0x1010947e0",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "Line",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "ListItem",
+    "getter": "0x101aff71c",
+    "children": [
+      "CursorIconView",
+      "Diff"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "LiveWorkedSection",
+    "getter": null,
+    "children": [
+      "MarkdownText",
+      "ShinyText",
+      "ToolDetailRow"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "LivingDotsBackground",
+    "getter": null,
+    "children": [
+      "GameOfLifeMetalView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "LocallyEditedFilePage",
+    "getter": "0x100a39620",
+    "children": [
+      "CodeBlockView",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "LocallyEditedFileSheet",
+    "getter": "0x100a38804",
+    "children": [
+      "LocallyEditedFilePage"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "LogicalEnvironmentTreeConnector",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MCPServersView",
+    "getter": "0x100c51ea8",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "ManageOnWebAlert",
+    "getter": null,
+    "children": [
+      "DelayedSpinner"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownDetailsDisclosure",
+    "getter": null,
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownMediaRow",
+    "getter": null,
+    "children": [
+      "MarkdownMediaTile"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownMediaTile",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "InlineArtifactImageTile",
+      "InlineArtifactVideoTile",
+      "InlineRemoteImageTile",
+      "InlineRemoteSizedImage"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownPreviewCardView",
+    "getter": null,
+    "children": [
+      "ArtifactMediaImage",
+      "CursorButton",
+      "CursorIconView",
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownProseTextViewRepresentable",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownProseView",
+    "getter": null,
+    "children": [
+      "MarkdownProseTextViewRepresentable"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownTableBlock",
+    "getter": null,
+    "children": [
+      "MarkdownMediaRow",
+      "MarkdownMediaTile"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MarkdownText",
+    "getter": null,
+    "children": [
+      "CursorContentBlockView",
+      "HighlightedCodeBlock",
+      "InlineTextReferenceCard",
+      "MarkdownDetailsDisclosure",
+      "MarkdownMediaRow",
+      "MarkdownMediaTile",
+      "MarkdownPreviewCardView",
+      "MarkdownProseView",
+      "MarkdownTableBlock",
+      "MermaidBlock"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "MarkupEditor",
+    "getter": null,
+    "children": [
+      "MarkupImageCanvas",
+      "MarkupToolPicker"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "MarkupEditorModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "MarkupImageCanvas",
+    "getter": null,
+    "children": [
+      "CommentMarkersOverlay",
+      "CropOverlay",
+      "DrawingOverlay"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "MarkupToolPicker",
+    "getter": null,
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "MarkupEditor",
+    "name": "MarkupTopBar",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "McpAuthCard",
+    "getter": null,
+    "children": [
+      "ChatCellActionButton",
+      "ConversationCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "McpElicitationContent",
+    "getter": "0x100dc86ec",
+    "children": [
+      "CursorButton",
+      "HostAskFooter",
+      "HostInteractionSheetFrame"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MediaLightbox",
+    "getter": "0x100b0fbd8",
+    "children": [
+      "MarkupEditor",
+      "MotionAwareProgressView",
+      "NavigationBarFade",
+      "UnavailableMediaTile",
+      "ZoomableImageView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MediaLoadFailureView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCell",
+    "getter": "0x101b0c3a0",
+    "children": [
+      "HoverFadingDivider",
+      "MenuCellLabelColumn",
+      "MenuCellLeadingItem",
+      "MenuCellPointerHoverModifier",
+      "MenuCellTrailingItems",
+      "RowDividerHoverTracker"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellLabelColumn",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "MenuCellLabelRow"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellLabelRow",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellLeadingImage",
+    "getter": "0x101b0e34c",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellLeadingItem",
+    "getter": "0x101b0dd68",
+    "children": [
+      "CursorIconView",
+      "MenuCellLeadingImage",
+      "MenuIconDecoration",
+      "ProjectIdentityIcon"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellMenuPicker",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellPointerHoverModifier",
+    "getter": null,
+    "children": [
+      "PointerHoverHighlightModifier"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellStatusIndicatorView",
+    "getter": "0x101b13638",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellTrailingItems",
+    "getter": "0x101b0fd94",
+    "children": [
+      "CursorIconView",
+      "Diff",
+      "MenuCellStatusIndicatorView",
+      "MenuCellTrailingMenu",
+      "MenuCellWorkerCountLabel"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellTrailingMenu",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "MenuCellMenuPicker"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuCellWorkerCountLabel",
+    "getter": "0x101b1439c",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuIconDecoration",
+    "getter": "0x101b14a48",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuSection",
+    "getter": "0x101b06a84",
+    "children": [
+      "InlineLoadingRow",
+      "MenuSectionErrorRow",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuSectionErrorRow",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "MenuSections",
+    "getter": "0x101b084c4",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "MergeQueueChecksRow",
+    "getter": "0x101827a24",
+    "children": [
+      "PotentialIssuesBadge",
+      "StatusRow",
+      "SuccessCheckBadge"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "MergeQueueRow",
+    "getter": null,
+    "children": [
+      "PotentialIssuesBadge",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "MergedByRow",
+    "getter": null,
+    "children": [
+      "AvatarView",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MermaidBlock",
+    "getter": "0x10192adc8",
+    "children": [
+      "HighlightedCodeBlock",
+      "MermaidLiveView"
+    ]
+  },
+  {
+    "module": "BeautifulMermaid",
+    "name": "MermaidDiagramView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MermaidFullScreenView",
+    "getter": null,
+    "children": [
+      "MermaidLiveView"
+    ]
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "MermaidLiveView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MessageLiftMenuOverlay",
+    "getter": "0x100a500bc",
+    "children": [
+      "CursorIconView",
+      "MarkdownText",
+      "ReactionPillCapsule"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MessageReactionLiftHost",
+    "getter": null,
+    "children": [
+      "ReactionEmojiKeyboardField"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MessageReactionPill",
+    "getter": "0x100a652b0",
+    "children": [
+      "ReactionPillCapsule"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MessageReactionsRow",
+    "getter": "0x100a62d64",
+    "children": [
+      "MessageReactionPill"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MessageSelectTextSheet",
+    "getter": "0x100a57054",
+    "children": [
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "MissingDiffBody",
+    "getter": "0x1017befac",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ModelConfigurationView",
+    "getter": null,
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ModelRefusalAddressSheet",
+    "getter": "0x100d12094",
+    "children": [
+      "BuyCreditsOnWebNotice",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ModelsSheet",
+    "getter": "0x100c5b418",
+    "children": [
+      "EmptyStateView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "RemoveFromPickerMenu"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "MotionAwareProgressView",
+    "getter": "0x101ac6f10",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "MultiRepoEnvironmentReposSheet",
+    "getter": "0x100c6c8dc",
+    "children": [
+      "EmptyStateView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "Questionnaire",
+    "name": "MultipleChoiceLetter",
+    "getter": "0x101a9f7ac",
+    "children": []
+  },
+  {
+    "module": "Questionnaire",
+    "name": "MultipleChoiceOption",
+    "getter": "0x101aa0018",
+    "children": [
+      "MultipleChoiceLetter"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "NativeDiffFileView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "NativeDiffRenderer",
+    "getter": "0x10175ef64",
+    "children": [
+      "NativeDiffFileView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NavigationBarAlpha",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NavigationBarFade",
+    "getter": null,
+    "children": [
+      "NavigationBarAlpha"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NavigationPopProgressObserver",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NavigationTransitionAnchor",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NewProjectRepoPicker",
+    "getter": "0x10090a3a0",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "NewProjectSheet",
+    "getter": "0x100904b84",
+    "children": [
+      "MenuCell",
+      "ProjectIdentityHero"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "OsPickerSheet",
+    "getter": "0x100bb6cec",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "OutcomeStatusIndicator",
+    "getter": "0x101b1d078",
+    "children": [
+      "ContainedIcon",
+      "ContainedIconChip",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "Avatars",
+    "name": "OverlayedAvatar",
+    "getter": "0x10188f76c",
+    "children": [
+      "AvatarView",
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "OversizedDiffBody",
+    "getter": "0x1017bf5e0",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "PaddedDivider",
+    "getter": "0x101b1d694",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PasteAwareTextView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PendingFollowupsSheet",
+    "getter": "0x100c7c278",
+    "children": [
+      "CursorIconView",
+      "EmptyStateView",
+      "PaddedDivider"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PhotoSelectionActions",
+    "getter": null,
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PierreDiffWebView",
+    "getter": "0x1017703a0",
+    "children": [
+      "_PierreDiffBridge"
+    ]
+  },
+  {
+    "module": "Avatars",
+    "name": "Pile",
+    "getter": "0x10188a32c",
+    "children": []
+  },
+  {
+    "module": "Billing",
+    "name": "PlanActivePaidConfirmationAlert",
+    "getter": null,
+    "children": [
+      "DelayedSpinner"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanBuildBubble",
+    "getter": "0x100ad0dd4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanBuildButton",
+    "getter": "0x100a751f8",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "PlanCard",
+    "getter": "0x10107dd34",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanDetailContent",
+    "getter": "0x100a7068c",
+    "children": [
+      "MarkdownText",
+      "PlanDetailTodoList"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanDetailSheet",
+    "getter": "0x100a73fb8",
+    "children": [
+      "PlanBuildButton",
+      "PlanDetailContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanDetailTodoList",
+    "getter": "0x100a726c0",
+    "children": [
+      "ConversationCard",
+      "PlanTodoMenuCell"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "PlanLoadFailedAlert",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanReadyGlyph",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanReadyLabel",
+    "getter": null,
+    "children": [
+      "PlanReadyGlyph"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTodoListView",
+    "getter": null,
+    "children": [
+      "PlanTodoRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTodoMenuCell",
+    "getter": "0x100a6e978",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTodoRow",
+    "getter": null,
+    "children": [
+      "PlanTodoStatusMarker"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTodoStatusMarker",
+    "getter": "0x100a6c614",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTrayCard",
+    "getter": "0x100a76a5c",
+    "children": [
+      "PlanTrayContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanTrayContent",
+    "getter": "0x100a787a4",
+    "children": [
+      "CommunicationHeader",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PlanUsageView",
+    "getter": "0x100d5ee54",
+    "children": [
+      "IncludedUsageRow",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "PointerHoverHighlightModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "AuthenticatedWebView",
+    "name": "PortalWebView",
+    "getter": null,
+    "children": [
+      "MotionAwareProgressView",
+      "PortalWebViewRepresentable"
+    ]
+  },
+  {
+    "module": "AuthenticatedWebView",
+    "name": "PortalWebViewRepresentable",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PortalWebViewSheet",
+    "getter": null,
+    "children": [
+      "PortalWebView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PotentialIssuesBadge",
+    "getter": "0x101827c00",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PotentialIssuesRow",
+    "getter": null,
+    "children": [
+      "PotentialIssuesBadge",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PotentialIssuesSheet",
+    "getter": "0x1017795dc",
+    "children": [
+      "DiscussionDaySectionsList",
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "PressScaleContent",
+    "getter": "0x101af4f54",
+    "children": [
+      "InheritedPointerHoverModifier"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "PressScaleStyle",
+    "getter": null,
+    "children": [
+      "PressScaleContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileAccountActionsSection",
+    "getter": "0x100da516c",
+    "children": [
+      "AcknowledgementsView",
+      "AppIconPickerRow",
+      "DeleteAccountRow",
+      "IntuneSettingsSection",
+      "MenuCell",
+      "ProfileAppVersionFooter",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileAccountsSection",
+    "getter": "0x100d6516c",
+    "children": [
+      "AvatarView",
+      "CursorIconView",
+      "MenuCell",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileActivityHeatmap",
+    "getter": "0x100d6bcd0",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileAgentsSection",
+    "getter": "0x100d6ef84",
+    "children": [
+      "ProfileChartEmptyState",
+      "ProfileChartKeylines",
+      "ProfileChartWithScrubHeadroom",
+      "ProfileStatTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileAppVersionFooter",
+    "getter": "0x100da9c68",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileChartEmptyState",
+    "getter": "0x100d74e3c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileChartKeylines",
+    "getter": "0x100d753f4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileChartScrubLabel",
+    "getter": "0x100d748c4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileChartWithScrubHeadroom",
+    "getter": "0x100d76f44",
+    "children": [
+      "ProfileChartScrubLabel"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileChartYAxisFigure",
+    "getter": "0x100d750bc",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileFeedbackOverlay",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileHeaderView",
+    "getter": null,
+    "children": [
+      "AvatarView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileStatTile",
+    "getter": "0x100d7ae94",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileTeamSection",
+    "getter": null,
+    "children": [
+      "MenuCell",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileTokensSection",
+    "getter": "0x100d7f56c",
+    "children": [
+      "ProfileChartEmptyState",
+      "ProfileChartKeylines",
+      "ProfileChartWithScrubHeadroom",
+      "ProfileStatTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProfileUsageSection",
+    "getter": null,
+    "children": [
+      "ProfileActivityHeatmap",
+      "ProfileStatTile"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectColorSwatches",
+    "getter": "0x100914b54",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectCoordinatorStatusRow",
+    "getter": "0x100a7994c",
+    "children": [
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectIdentityHero",
+    "getter": "0x100916ae0",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ProjectIdentityIcon",
+    "getter": "0x101b26abc",
+    "children": [
+      "CursorIconView",
+      "WorkingDotsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInviteBadge",
+    "getter": "0x10091b468",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInviteCandidateRow",
+    "getter": "0x10092c8a4",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInviteChipView",
+    "getter": "0x10092d304",
+    "children": [
+      "AvatarView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInvitePresentation",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInviteRow",
+    "getter": "0x10091a840",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectInviteSheet",
+    "getter": "0x100926384",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "MenuSection",
+      "MenuSections",
+      "ProjectInviteCandidateRow",
+      "ProjectInviteChipView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectPeopleActionRow",
+    "getter": "0x100939bac",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectPeopleListView",
+    "getter": "0x100933b3c",
+    "children": [
+      "MenuSection",
+      "MenuSections",
+      "ProjectPersonRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectPeopleSection",
+    "getter": "0x100938e84",
+    "children": [
+      "MenuSection",
+      "ProjectPeopleActionRow",
+      "ProjectPersonRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectPersonRow",
+    "getter": "0x10093a244",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectSectionHeaderContextMenu",
+    "getter": "0x10094011c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectSectionRowContextMenu",
+    "getter": "0x10093e1d4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskDetailContent",
+    "getter": "0x100942b90",
+    "children": [
+      "MenuSection",
+      "MenuSections",
+      "ProjectTaskDetailHeader",
+      "ProjectTaskDetailLinkRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskDetailFact",
+    "getter": "0x100944e28",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskDetailHeader",
+    "getter": null,
+    "children": [
+      "CursorIconView",
+      "ProjectTaskDetailFact",
+      "ProjectTaskOwnerAvatar",
+      "ProjectTaskTagChip"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskDetailLinkRow",
+    "getter": "0x10094568c",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskDetailView",
+    "getter": "0x10094260c",
+    "children": [
+      "EmptyStateView",
+      "ProjectTaskDetailContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskLinkChip",
+    "getter": "0x10094ab3c",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskOwnerAvatar",
+    "getter": null,
+    "children": [
+      "AvatarView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskRow",
+    "getter": "0x10094851c",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskSectionView",
+    "getter": "0x10094f744",
+    "children": [
+      "MenuSection",
+      "ProjectTaskRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTaskTagChip",
+    "getter": "0x10094a314",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksContent",
+    "getter": "0x100954ed0",
+    "children": [
+      "ProjectTasksEmptyState",
+      "ProjectTasksErrorState",
+      "ProjectTasksList",
+      "ProjectTasksSkeleton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksDoneGroup",
+    "getter": null,
+    "children": [
+      "ProjectTaskSectionView",
+      "SectionHeader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksEmptyState",
+    "getter": "0x100955270",
+    "children": [
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksErrorState",
+    "getter": "0x100955528",
+    "children": [
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksList",
+    "getter": "0x10094e8e4",
+    "children": [
+      "MenuSections",
+      "ProjectTaskSectionView",
+      "ProjectTasksDoneGroup",
+      "ProjectTasksRefreshBanner"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksRefreshBanner",
+    "getter": "0x100950ca4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksSheet",
+    "getter": "0x10095375c",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "ProjectTasksContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectTasksSkeleton",
+    "getter": "0x100955b08",
+    "children": [
+      "SkeletonBar"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectWorkerActivityIcon",
+    "getter": "0x10095ae98",
+    "children": [
+      "ProjectIdentityIcon"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectWorkersSheet",
+    "getter": "0x10095c158",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "AgentCell",
+      "EmptyStateView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ProjectsArrivalAnimation",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PullRequestMenuRow",
+    "getter": "0x100c8c9fc",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PullRequestReviewComposer",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PullRequestReviewDestinationView",
+    "getter": null,
+    "children": [
+      "ReviewView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "PullRequestReviewSheet",
+    "getter": null,
+    "children": [
+      "CursorButton",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "PullRequestsSheet",
+    "getter": "0x100c8ad3c",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "MenuSection",
+      "MenuSections",
+      "PullRequestMenuRow"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "PurchaseSuccessView",
+    "getter": "0x10107940c",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "Questionnaire",
+    "name": "QuestionView",
+    "getter": null,
+    "children": [
+      "MultipleChoiceOption"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "QuestionnaireAnswerCard",
+    "getter": "0x100a7c518",
+    "children": [
+      "ConversationCard",
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "QuestionnaireAnswerLabel",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "Questionnaire",
+    "name": "QuestionnaireContent",
+    "getter": null,
+    "children": [
+      "CursorButton",
+      "HostInteractionSheetFrame",
+      "QuestionView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "QuickActionBar",
+    "getter": "0x100c90f50",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "QuickActionBubble",
+    "getter": "0x100ad15ec",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "QuickActionPill",
+    "getter": "0x100aef844",
+    "children": [
+      "ChecksProgressRing",
+      "CursorIconView",
+      "Diff",
+      "MotionAwareProgressView",
+      "WorkingDotsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ReactionEmojiKeyboardField",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ReactionPillCapsule",
+    "getter": "0x100a634f8",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ReadOnlyScrollToLatestDock",
+    "getter": "0x100a13f60",
+    "children": [
+      "ChatScrollToLatestButton",
+      "QuickActionBar",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ReceivedProjectInviteSheet",
+    "getter": "0x10091b864",
+    "children": [
+      "AvatarView",
+      "CursorButton",
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RecordingTranscriptBridge",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlActionFailureAlert",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlArtifactFileSheet",
+    "getter": "0x1002e8e28",
+    "children": [
+      "EmptyStateView",
+      "LocallyEditedFilePage",
+      "RemoteControlArtifactQuickLook"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlArtifactQuickLook",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlAuthorizationPage",
+    "getter": null,
+    "children": [
+      "EmptyStateView",
+      "RemoteControlPairingHero",
+      "RemoteControlTrustPendingView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlChildComposerHost",
+    "getter": "0x1003d252c",
+    "children": [
+      "FloatingComposerModifier"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlComputerCell",
+    "getter": "0x100b24ea0",
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlComputerNotFoundView",
+    "getter": "0x1003bec3c",
+    "children": [
+      "EmptyStateView",
+      "FloatingComposerContextRegistration"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlConversationPlaceholder",
+    "getter": "0x1003cffbc",
+    "children": [
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlConversationView",
+    "getter": "0x1003c6b10",
+    "children": [
+      "ChatLoadingPlaceholder",
+      "ChatMessageList",
+      "ConversationLoadingOverlay",
+      "EmptyStateView",
+      "FeedbackView",
+      "FloatingComposerContextRegistration",
+      "RemoteControlActionFailureAlert",
+      "RemoteControlAuthorizationPage",
+      "RemoteControlConversationPlaceholder",
+      "RemoteControlNoticeStrip"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlDestinationView",
+    "getter": "0x1003be890",
+    "children": [
+      "RemoteControlComputerNotFoundView",
+      "RemoteControlLinkUnableToPairView",
+      "RemoteControlSessionListView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlEnableContent",
+    "getter": "0x100c9bc40",
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlHostAskSheet",
+    "getter": "0x100dcf738",
+    "children": [
+      "ExecApprovalContent",
+      "McpElicitationContent"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlLinkUnableToPairView",
+    "getter": "0x1003beeec",
+    "children": [
+      "EmptyStateView",
+      "FloatingComposerContextRegistration"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNoticeStrip",
+    "getter": "0x1003d0eac",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxButton",
+    "getter": null,
+    "children": [
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxNoComputerStep",
+    "getter": null,
+    "children": [
+      "RemoteControlNuxButton",
+      "RemoteControlNuxPoint",
+      "RemoteControlNuxStepLayout"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxPoint",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxPresenter",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxStepLayout",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxView",
+    "getter": "0x1002d895c",
+    "children": [
+      "LivingDotsBackground",
+      "RemoteControlNuxNoComputerStep",
+      "RemoteControlNuxWelcomeStep"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlNuxWelcomeStep",
+    "getter": null,
+    "children": [
+      "RemoteControlNuxButton",
+      "RemoteControlNuxPoint",
+      "RemoteControlNuxStepLayout"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlPairingHero",
+    "getter": "0x10034aaec",
+    "children": [
+      "Line"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlRevokeAlerts",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlSessionListView",
+    "getter": "0x1003bf19c",
+    "children": [
+      "AgentListRowHighlightModifier",
+      "EmptyStateView",
+      "FloatingComposerContextRegistration",
+      "RemoteControlAuthorizationPage",
+      "RemoteControlNoticeStrip",
+      "RemoteControlSessionRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlSessionRow",
+    "getter": "0x1003c2aa4",
+    "children": [
+      "AgentLeadingIcon",
+      "AgentRowTimestamp",
+      "AgentStatusView",
+      "HoverFadingDivider"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlStatusDot",
+    "getter": "0x100b25de4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoteControlTrustPendingView",
+    "getter": "0x1003bcfd4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RemoveFromPickerMenu",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ReplyCopyButton",
+    "getter": "0x1009f26a0",
+    "children": [
+      "CursorIconButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RepoMenuLabel",
+    "getter": "0x100c9e1e4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RepoPickerSheet",
+    "getter": "0x100ca4dec",
+    "children": [
+      "BlockerActionPresenters",
+      "EmptyStateView",
+      "GitHubRepoAccessNote",
+      "InlineLoadingRow",
+      "LogicalEnvironmentTreeConnector",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "WorkspaceFolderCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RetryCountdownLabel",
+    "getter": "0x100b3eb90",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewBranchMetadataView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewDescriptionSection",
+    "getter": null,
+    "children": [
+      "CursorTextButton",
+      "PaddedDivider",
+      "UntrustedProviderMarkdownText"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewDiffBody",
+    "getter": null,
+    "children": [
+      "MissingDiffBody",
+      "NativeDiffRenderer",
+      "OversizedDiffBody",
+      "PierreDiffWebView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewDiffCard",
+    "getter": null,
+    "children": [
+      "FileCardHeader",
+      "MissingDiffBody",
+      "OversizedDiffBody",
+      "PierreDiffWebView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewHeader",
+    "getter": null,
+    "children": [
+      "Diff",
+      "ReviewBranchMetadataView",
+      "StatusPill"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewOpenedByRow",
+    "getter": null,
+    "children": [
+      "AvatarView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewView",
+    "getter": null,
+    "children": [
+      "CommitsView",
+      "DeploymentsList",
+      "DiscussionSection",
+      "FileDetailsPlaceholder",
+      "FileSection",
+      "FileSectionSkeleton",
+      "FilterPillBar",
+      "ReviewDescriptionSection",
+      "ReviewHeader",
+      "ReviewOpenedByRow",
+      "SectionHeader",
+      "StatusCard",
+      "StatusEmptyState"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerCommentCount",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerCommentsView",
+    "getter": "0x101802a74",
+    "children": [
+      "DiscussionDaySectionsList"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerFacepile",
+    "getter": "0x1017fe14c",
+    "children": [
+      "AvatarView",
+      "Pile"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerList",
+    "getter": null,
+    "children": [
+      "MenuSection",
+      "MenuSections",
+      "ReviewerRow"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerRow",
+    "getter": null,
+    "children": [
+      "MenuCell",
+      "ReviewerCommentsView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewerSummaryRow",
+    "getter": null,
+    "children": [
+      "AvatarView",
+      "ReviewerFacepile",
+      "StatusRow"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "ReviewersView",
+    "getter": null,
+    "children": [
+      "EmptyStateView",
+      "ReviewerList"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RootView",
+    "getter": "0x10009fd4c",
+    "children": [
+      "AppDisabledView",
+      "EnabledAppRootView",
+      "InAppSwitchPromptModifier",
+      "IntuneEnrollmentGateView",
+      "WindowReader"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "RowDividerHoverTracker",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RuntimeLocationIcon",
+    "getter": "0x100964244",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RuntimeSheet",
+    "getter": "0x100cbe568",
+    "children": [
+      "EmptyStateView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections",
+      "RemoteControlComputerCell",
+      "RemoteControlEnableContent",
+      "RuntimeStateSection"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "RuntimeStateSection",
+    "getter": null,
+    "children": [
+      "MenuSection"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "SafariView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SafeAreaBarDriftHealer",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ScmSetupEmptyState",
+    "getter": "0x100f7a154",
+    "children": [
+      "BlockerActionPresenters",
+      "CommunicationDismissButton",
+      "CommunicationHeader",
+      "CursorButton",
+      "ScmSetupIllustration"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ScmSetupIllustration",
+    "getter": "0x100f7b4e0",
+    "children": [
+      "CyclingRepoCellView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ScreenSideInsetReader",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ScreenshotsView",
+    "getter": "0x100cd6df8",
+    "children": [
+      "PhotoSelectionActions",
+      "SelectablePhotoItem"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "ScrollNavigationBarFadeAnchorModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "ScrollingNavigationBarBackgroundModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "SearchCancelButtonHider",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SearchEmptyState",
+    "getter": "0x10096a0a4",
+    "children": [
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SearchResultsList",
+    "getter": "0x100968608",
+    "children": [
+      "AgentCell",
+      "SearchEmptyState"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SearchSheet",
+    "getter": "0x100964e38",
+    "children": [
+      "SearchResultsList"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "SectionHeader",
+    "getter": "0x101b2c7bc",
+    "children": [
+      "CursorIconView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SelectableAddressText",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SelectablePhotoItem",
+    "getter": "0x100cddde0",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardCross",
+    "getter": "0x100a99688",
+    "children": [
+      "ChatCellControlButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardImage",
+    "getter": "0x100a82118",
+    "children": [
+      "ArtifactMediaImage"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardImageTile",
+    "getter": "0x100a7f540",
+    "children": [
+      "ChatCellTapArea",
+      "SendMessageCardImage",
+      "SendMessageCardMarker",
+      "SendMessageCardRecommendedTag"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardImageTiles",
+    "getter": null,
+    "children": [
+      "SendMessageCardImageTile",
+      "SendMessageCardOptionElement"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardMarker",
+    "getter": "0x100a8b748",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardOptionElement",
+    "getter": "0x100a8a7d4",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardQuestionView",
+    "getter": null,
+    "children": [
+      "SendMessageCardImageTiles",
+      "SendMessageCardOptionElement",
+      "SendMessageCardRecommendedTag",
+      "SendMessageCardRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardRecommendedTag",
+    "getter": "0x100a8b088",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardRow",
+    "getter": "0x100a8bf2c",
+    "children": [
+      "ChatCellControlButton",
+      "SendMessageCardMarker"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SendMessageCardView",
+    "getter": "0x100a91da0",
+    "children": [
+      "ChatCellActionButton",
+      "ElevatedCard",
+      "SendMessageCardCross",
+      "SendMessageCardQuestionView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ServerNoticeRow",
+    "getter": "0x1009f10a8",
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "SheetWindowSizeClassReader",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "ShimmerBandMaskView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ShinyText",
+    "getter": "0x100b2631c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ShowAllSheet",
+    "getter": "0x100a1f5e8",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SideChatStatusObserver",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SideChatsSheet",
+    "getter": "0x1009712e8",
+    "children": [
+      "AdaptiveSheetNavigationStack",
+      "AgentCell",
+      "CursorIconView",
+      "EmptyStateView",
+      "MotionAwareProgressView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SimulatedContextRow",
+    "getter": "0x1009f3600",
+    "children": [
+      "ChatEventLine"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "SkeletonBar",
+    "getter": "0x101b2f494",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SkeletonTurn",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SlashCommandDetailSheet",
+    "getter": "0x100cffa6c",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SlashCommandSheet",
+    "getter": "0x100d035c8",
+    "children": [
+      "EmptyStateView",
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SourceFilterRefetchModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SpendLimitSheet",
+    "getter": "0x100d093dc",
+    "children": [
+      "CursorButton",
+      "SpendLimitSlider"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SpendLimitSlider",
+    "getter": "0x100d0b1c0",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SplitViewSidebarOverlayReader",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SpokenTextDraftBridge",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "StartupWarningCard",
+    "getter": "0x100980da4",
+    "children": [
+      "CursorButton",
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "StateDrivenFeedbackModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "StatusCard",
+    "getter": "0x101818010",
+    "children": [
+      "ActionRequiredChecksRow",
+      "ApprovalRequirementRow",
+      "ChecksProgressRing",
+      "CompactReadyRow",
+      "CursorButton",
+      "ElevatedCard",
+      "FailingChecksList",
+      "MergeQueueChecksRow",
+      "MergeQueueRow",
+      "MergedByRow",
+      "PaddedDivider",
+      "PotentialIssuesRow",
+      "ReviewerSummaryRow",
+      "StatusRow",
+      "SuccessCheckBadge"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "StatusEmptyState",
+    "getter": "0x10182d0d8",
+    "children": [
+      "CursorButton",
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "StatusPill",
+    "getter": "0x101b30660",
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "StatusRow",
+    "getter": "0x101826744",
+    "children": []
+  },
+  {
+    "module": "Billing",
+    "name": "StorePurchaseOnAnotherAccountAlert",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "StoreSubscriptionCancellationReminderCard",
+    "getter": "0x100d83884",
+    "children": [
+      "CursorIconView",
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "Billing",
+    "name": "StoreSwitchUnavailableAlert",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SubagentCard",
+    "getter": "0x100a9fac0",
+    "children": [
+      "ConversationCard",
+      "PaddedDivider",
+      "SubagentListRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SubagentConversationView",
+    "getter": "0x100aa5ac4",
+    "children": [
+      "AgentConversationView",
+      "ChatLoadingPlaceholder",
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SubagentListRow",
+    "getter": "0x100aa0b64",
+    "children": [
+      "AgentLeadingIcon",
+      "CursorIconView",
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "SubmissionErrorAlert",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "SuccessCheckBadge",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "SyntaxHighlightingUI",
+    "name": "SyntaxHighlightedText",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "TakeOverPullRequestConfirmation",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TeamResolutionLoadingView",
+    "getter": null,
+    "children": [
+      "CursorButton",
+      "EmptyStateView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TeamSwitchingOverlay",
+    "getter": "0x1000a7c04",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TodoCard",
+    "getter": "0x100a6d714",
+    "children": [
+      "ConversationCard",
+      "ConversationCardCollapseRow",
+      "ConversationCardOverflowRow",
+      "PlanTodoMenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ToolCallRow",
+    "getter": null,
+    "children": [
+      "ToolDetailRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ToolDetailRow",
+    "getter": null,
+    "children": [
+      "EditDiffStatsBadge",
+      "PlanTodoListView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ToolDetailView",
+    "getter": "0x100ab89cc",
+    "children": [
+      "MarkdownText",
+      "MotionAwareProgressView",
+      "ToolDetailRow"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ToolStatusLine",
+    "getter": "0x1009f46bc",
+    "children": [
+      "ShinyText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TruncationFadeModifier",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TurnChangesSheet",
+    "getter": "0x100ac10c4",
+    "children": [
+      "FileSection"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "TurnEndedAtLabel",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UnavailableMediaTile",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UnifiedComposerContextSheet",
+    "getter": "0x100d18ce8",
+    "children": [
+      "ContextSheetFeedbackOverlay",
+      "CursorButton",
+      "MenuCell",
+      "MenuSection",
+      "PhotoSelectionActions",
+      "SelectablePhotoItem"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UnifyPendingMergeCard",
+    "getter": "0x100d863a8",
+    "children": [
+      "ElevatedCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UnifyPendingMergeUnknownNotice",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "UntrustedProviderMarkdownText",
+    "getter": null,
+    "children": [
+      "ConfirmUntrustedMarkdownLinksModifier",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UserMessageBubble",
+    "getter": "0x100ac91e8",
+    "children": [
+      "ChatAttachmentTile",
+      "ChatSelectionChip",
+      "CursorIconView",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UserMessageFullTextSheet",
+    "getter": "0x100ace420",
+    "children": [
+      "FullTextView",
+      "MarkdownText"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "UserProfileSheet",
+    "getter": "0x100d94dc8",
+    "children": [
+      "ConfigurableSheetHostModifier",
+      "MenuCell",
+      "PlanUsageView",
+      "ProfileAccountActionsSection",
+      "ProfileAccountsSection",
+      "ProfileAgentsSection",
+      "ProfileFeedbackOverlay",
+      "ProfileHeaderView",
+      "ProfileTeamSection",
+      "ProfileTokensSection",
+      "ProfileUsageSection",
+      "SectionHeader",
+      "StoreSubscriptionCancellationReminderCard",
+      "UnifyPendingMergeCard",
+      "UnifyPendingMergeUnknownNotice"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VercelPublishSheet",
+    "getter": "0x100d4c634",
+    "children": [
+      "PortalWebView"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "VerticalOnlySheetPanInstaller",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ViewTitle",
+    "getter": "0x100b095a4",
+    "children": []
+  },
+  {
+    "module": "MarkdownRendering",
+    "name": "VisualizationBlockView",
+    "getter": null,
+    "children": [
+      "InlineVisualizationPlaceholderCard"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallBar",
+    "getter": "0x100dddc1c",
+    "children": [
+      "CircleIconButton",
+      "CommunicationDismissButton",
+      "CommunicationHeader",
+      "VoiceCallInputWaveform",
+      "VoiceCallSettingsMenu"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallCard",
+    "getter": "0x100de615c",
+    "children": [
+      "CursorIconButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallCardSlot",
+    "getter": "0x100bd78d4",
+    "children": [
+      "VoiceCallBar"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallFeedbackSheet",
+    "getter": "0x100defc6c",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallFeedbackSheetHost",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallInputWaveform",
+    "getter": null,
+    "children": [
+      "WaveformBarsView"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallReturnChip",
+    "getter": "0x100de1244",
+    "children": [
+      "CircleIconButton",
+      "CursorButton"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallSettingsMenu",
+    "getter": "0x100df7b98",
+    "children": [
+      "CircleIconButton",
+      "CircleIconDisc",
+      "MenuCellMenuPicker"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallSheetTranscript",
+    "getter": null,
+    "children": [
+      "VoiceCallTranscript"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallTranscript",
+    "getter": null,
+    "children": [
+      "MarkdownText",
+      "UserMessageBubble"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "VoiceCallTranscriptSheet",
+    "getter": "0x100de8b64",
+    "children": [
+      "VoiceCallBar",
+      "VoiceCallSheetTranscript"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "WaveformBarsView",
+    "getter": "0x100d54414",
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "WindowReader",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "WorkerFileSheet",
+    "getter": "0x100a3ec24",
+    "children": [
+      "EmptyStateView",
+      "LocallyEditedFilePage"
+    ]
+  },
+  {
+    "module": "CursorUI",
+    "name": "WorkingDotsRepresentable",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "CursorUI",
+    "name": "WorkingDotsView",
+    "getter": null,
+    "children": [
+      "WorkingDotsRepresentable"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "WorkspaceFilterSheet",
+    "getter": "0x1008f43e4",
+    "children": [
+      "MenuCell",
+      "MenuSection",
+      "MenuSections"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "WorkspaceFolderCell",
+    "getter": null,
+    "children": [
+      "MenuCell"
+    ]
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ZoomableImageScrollView",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "ZoomableImageView",
+    "getter": "0x100b160a8",
+    "children": [
+      "MediaLoadFailureView",
+      "MotionAwareProgressView",
+      "ZoomableImageScrollView"
+    ]
+  },
+  {
+    "module": "PullRequestReview",
+    "name": "_PierreDiffBridge",
+    "getter": null,
+    "children": []
+  },
+  {
+    "module": "cursor_ios",
+    "name": "cursor_iosApp",
+    "getter": null,
+    "children": []
+  }
+]

@@ -13,9 +13,17 @@ private struct PreviewTurn: Identifiable {
 private final class PreviewAgent: ObservableObject, Identifiable {
     let id = UUID()
     let files = LocalFiles()
+    @Published var name = ""
+    @Published var plan = ""
+    @Published var followups: [String] = []
+    @Published var mode = "Ask"
+    @Published var runtime = "Local"
+    @Published var model = "Auto"
+    @Published var workspace = ""
     @Published var draft = ""
     @Published var turns: [PreviewTurn] = []
     var title: String {
+        if !name.isEmpty { return name }
         guard let first = turns.first else { return "New Agent" }
         return first.text.isEmpty ? first.attachments.first?.name ?? "Attachment" : String(first.text.prefix(56))
     }
@@ -29,11 +37,11 @@ private final class PreviewAgent: ObservableObject, Identifiable {
 }
 
 private enum CoreRoute: Hashable {
-    case all, pinned, computer, chat(UUID)
+    case all, pinned, archived, computer, chat(UUID)
 }
 
 private enum CoreSheet: String, Identifiable {
-    case search, profile, trust
+    case search, profile, trust, workspace, customize, introduction, components
     var id: String { rawValue }
 }
 
@@ -42,6 +50,21 @@ struct CoreInbox: View {
     @State private var path: [CoreRoute] = []
     @State private var agents: [PreviewAgent] = []
     @State private var pinned: Set<UUID> = []
+    @State private var archived: Set<UUID> = []
+    @State private var editing: PreviewAgent?
+    @State private var newName = ""
+    @State private var selection = ""
+    @AppStorage("core.appearance") private var appearance = "system"
+    @AppStorage("core.showRemote") private var showRemote = true
+    @AppStorage("core.showTiles") private var showTiles = true
+    @AppStorage("core.pinFirst") private var pinFirst = true
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var didCapture = false
+    private var active: [PreviewAgent] {
+        let visible = agents.filter { !archived.contains($0.id) }
+        guard pinFirst else { return visible }
+        return visible.filter { pinned.contains($0.id) } + visible.filter { !pinned.contains($0.id) }
+    }
     @State private var fresh = PreviewAgent()
     @State private var sheet: CoreSheet?
     @State private var search = ""
@@ -50,19 +73,69 @@ struct CoreInbox: View {
     @State private var workspaces = ProcessInfo.processInfo.environment["RECOVER_WORKSPACES"] == "1"
 
     var body: some View {
+        Group {
+            if sizeClass == .regular {
+                NavigationSplitView {
+                    List {
+                        Button("Inbox", systemImage: "tray") { path.removeAll() }
+                        Button("Workspaces", systemImage: "folder") { sheet = .workspace }
+                        Button("Search", systemImage: "magnifyingglass") { search = ""; sheet = .search }
+                        Section("Agents") { ForEach(active) { agent in row(agent) } }
+                    }.navigationTitle("Agents")
+                } detail: { mainStack }
+            } else { mainStack }
+        }
+        .preferredColorScheme(appearance == "system" ? nil : (appearance == "dark" ? .dark : .light))
+        .onAppear { captureState() }
+    }
+
+    private func captureState() {
+        #if targetEnvironment(simulator) && DEBUG
+        guard !didCapture, let state = ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] else { return }
+        didCapture = true
+        switch state {
+        case "workspace": sheet = .workspace
+        case "profile": sheet = .profile
+        case "intro": sheet = .introduction
+        case "conversation", "agents", "review", "details":
+            let agent = PreviewAgent()
+            agent.draft = "Review the changes to the SwiftUI layout and summarize the remaining work."
+            agent.submit()
+            agents = [agent]
+            if state != "agents" { path = [.chat(agent.id)] }
+        case "computer": demo = true; path = [.computer]
+        case "trust": sheet = .trust
+        default: break
+        }
+        #endif
+    }
+
+    private var mainStack: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    if showTiles {
                     HStack(spacing: 12) {
-                        tile("All", .inbox, agents.count, .all)
+                        tile("All", .inbox, active.count, .all)
                             .accessibilityIdentifier("inbox.statusTile.all")
                         tile("Pinned", .pin, pinned.count, .pinned)
                     }.accessibilityIdentifier("inbox.statusTiles")
-                    if !agents.isEmpty {
-                        section("Agents", .agent)
-                        ForEach(agents) { agent in row(agent) }
                     }
-                    remoteSection
+                    Button { sheet = .workspace } label: {
+                        HStack(spacing: 12) {
+                            CoreIcon.folder.image(20)
+                            Text(selection.isEmpty ? "Add Workspace" : selection).lineLimit(1)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                        }.padding(16).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
+                    }.accessibilityIdentifier("inbox.addWorkspace")
+                    if !active.isEmpty {
+                        VStack(spacing: 12) {
+                            HStack { section("Agents", .agent); Spacer(); Button("Show All") { path.append(.all) }.font(.subheadline) }
+                            ForEach(active.prefix(6)) { agent in row(agent) }
+                        }
+                    }
+                    if showRemote { remoteSection }
                 }.padding(.horizontal, 18).padding(.vertical, 12)
             }
             .background(Color("BgChrome"))
@@ -72,13 +145,22 @@ struct CoreInbox: View {
                     Button { sheet = .profile } label: { CoreIcon.account.image(22) }
                         .accessibilityLabel("Profile").accessibilityIdentifier("inbox.toolbar.profile")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Menu {
+                        Button("New Agent", systemImage: "square.and.pencil") { createAgent() }
+                        Button("Workspaces", systemImage: "folder") { sheet = .workspace }
+                        Button("Archived", systemImage: "archivebox") { path.append(.archived) }
+                        Button("Customize", systemImage: "slider.horizontal.3") { sheet = .customize }
+                        Button("Remote Control", systemImage: "laptopcomputer") { sheet = .introduction }
+                        Button("Component Browser", systemImage: "square.grid.2x2") { sheet = .components }
+                    } label: { Image(systemName: "ellipsis") }.accessibilityIdentifier("inbox.toolbar.filter")
                     Button { search = ""; sheet = .search } label: { CoreIcon.search.image(22) }
                         .accessibilityLabel("Search").accessibilityIdentifier("inbox.toolbar.search")
                 }
             }
             .safeAreaInset(edge: .bottom) {
                 CoreComposer(agent: fresh, floating: true) {
+                    fresh.workspace = selection
                     fresh.submit()
                     guard !fresh.turns.isEmpty else { return }
                     let agent = fresh
@@ -89,14 +171,20 @@ struct CoreInbox: View {
             }
             .navigationDestination(for: CoreRoute.self) { route in
                 switch route {
-                case .all: agentList(agents, title: "All")
-                case .pinned: agentList(agents.filter { pinned.contains($0.id) }, title: "Pinned")
+                case .all: agentList(active, title: "All")
+                case .archived: agentList(agents.filter { archived.contains($0.id) }, title: "Archived")
+                case .pinned: agentList(active.filter { pinned.contains($0.id) }, title: "Pinned")
                 case .computer: computer
                 case .chat(let id):
                     if let agent = agents.first(where: { $0.id == id }) {
                         CoreConversation(agent: agent).id(id)
                     }
                 }
+            }
+            .alert("Rename Agent", isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
+                TextField("Name", text: $newName)
+                Button("Rename") { editing?.name = newName.trimmingCharacters(in: .whitespacesAndNewlines) }
+                Button("Cancel", role: .cancel) {}
             }
             .sheet(item: $sheet) { selection in
                 NavigationStack {
@@ -108,7 +196,7 @@ struct CoreInbox: View {
                         }
                 }
             }
-        }.tint(.primary)
+        }.tint(Color.primary)
     }
 
     private func section(_ title: String, _ icon: CoreIcon) -> some View {
@@ -135,17 +223,32 @@ struct CoreInbox: View {
                     CoreIcon.agent.image(20)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(agent.title).font(.custom("CursorGothic-Regular", size: 17, relativeTo: .body)).lineLimit(1)
-                        Text("Local preview").font(.caption).foregroundStyle(.secondary)
+                        Text(agent.workspace.isEmpty ? "Local preview" : agent.workspace).font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
                 }.contentShape(Rectangle())
             }.buttonStyle(.plain)
+            if !archived.contains(agent.id) {
             Button {
                 if !pinned.insert(agent.id).inserted { pinned.remove(agent.id) }
             } label: {
                 Image(systemName: pinned.contains(agent.id) ? "pin.fill" : "pin")
                     .frame(width: 40, height: 40)
             }.buttonStyle(.borderless).accessibilityLabel(pinned.contains(agent.id) ? "Unpin" : "Pin")
+            }
+        }
+        .contextMenu {
+            if sheet == nil {
+                Button("Rename Agent", systemImage: "pencil") { newName = agent.title; editing = agent }
+            }
+            if archived.contains(agent.id) {
+                Button("Restore", systemImage: "tray") { archived.remove(agent.id) }
+            } else {
+                Button("Archive", systemImage: "archivebox") {
+                    pinned.remove(agent.id)
+                    archived.insert(agent.id)
+                }
+            }
         }
     }
 
@@ -176,7 +279,7 @@ struct CoreInbox: View {
                     CoreIcon.laptop.image(32)
                     Text("No Computers Yet").font(.headline)
                     Text("Control your computer’s agents from here").font(.subheadline).foregroundStyle(.secondary)
-                    Button("Preview Remote Control") { demo = true }
+                    Button("Pair with Your Computer") { sheet = .introduction }
                         .buttonStyle(.bordered).padding(.top, 6)
                 }
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 28)
@@ -201,6 +304,7 @@ struct CoreInbox: View {
 
     private func createAgent() {
         let agent = PreviewAgent()
+        agent.workspace = selection
         agents.insert(agent, at: 0)
         path.append(.chat(agent.id))
     }
@@ -215,7 +319,7 @@ struct CoreInbox: View {
                 } actions: { Button("Check Again") { offline = false }.accessibilityIdentifier("remoteControl.sessions.retry") }
                 .accessibilityIdentifier("remoteControl.sessions.offline")
             } else {
-                agentList(agents, title: "Preview Mac").accessibilityIdentifier("remoteControl.sessions.list")
+                agentList(active, title: "Preview Mac").accessibilityIdentifier("remoteControl.sessions.list")
             }
         }
         .navigationTitle("Preview Mac")
@@ -234,21 +338,34 @@ struct CoreInbox: View {
     @ViewBuilder private func sheetBody(_ selection: CoreSheet) -> some View {
         switch selection {
         case .search:
-            let matches = agents.filter { search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) }
+            let matches = active.filter { search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.workspace.localizedCaseInsensitiveContains(search) || $0.turns.contains { $0.text.localizedCaseInsensitiveContains(search) } }
             List { ForEach(matches) { agent in row(agent) } }
                 .overlay { if matches.isEmpty { ContentUnavailableView.search(text: search) } }
                 .searchable(text: $search, prompt: "Agents...")
                 .navigationTitle("Search").accessibilityIdentifier("search.sheet")
         case .profile:
+            AccountPanel()
+        case .workspace:
+            WorkspacePanel(selection: $selection)
+        case .introduction:
+            RemoteWelcome {
+                demo = true
+                showRemote = true
+                sheet = .trust
+            }
+        case .components:
+            ComponentBrowser()
+        case .customize:
             Form {
-                Section("Local preview") {
-                    Toggle("Workspaces", isOn: $workspaces)
+                Section("Grouping") { Toggle("Pinned first", isOn: $pinFirst) }
+                Section("Show") {
+                    Toggle("Workspaces title", isOn: $workspaces)
+                    Toggle("Status tiles", isOn: $showTiles)
+                    Toggle("Remote Control", isOn: $showRemote)
                     Toggle("Show preview computer", isOn: $demo)
-                    Text("No computer is connected. Drafts and messages stay in memory until you quit.")
-                        .font(.footnote).foregroundStyle(.secondary)
                 }
-                NavigationLink("Acknowledgements") { Projection().render("AcknowledgementsView") }
-            }.navigationTitle("Profile")
+                Section { Text("Messages and attachments stay in memory until you quit.") }
+            }.navigationTitle("Customize")
         case .trust:
             VStack(spacing: 18) {
                 HStack { Image(systemName: "laptopcomputer"); Image(systemName: "iphone") }.font(.largeTitle)
@@ -306,6 +423,17 @@ private struct CoreConversation: View {
             CoreComposer(agent: agent, floating: false) { agent.submit() }
         }
         .quickLookPreview($preview)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                NavigationLink { ReviewPanel(attachments: agent.turns.flatMap { $0.attachments }) } label: {
+                    Image(systemName: "doc.text.magnifyingglass")
+                }.accessibilityLabel("Review changes")
+                NavigationLink {
+                    AgentDetails(title: agent.title, messages: agent.turns.map { $0.text },
+                                 plan: $agent.plan, followups: $agent.followups)
+                } label: { Image(systemName: "ellipsis") }.accessibilityLabel("Agent details")
+            }
+        }
     }
 }
 
@@ -316,8 +444,8 @@ private struct CoreComposer: View {
     let floating: Bool
     let submit: () -> Void
     @State private var context = false
-    @State private var models = false
-    @State private var query = ""
+    @State private var voice = false
+    @State private var commands = false
 
     init(agent: PreviewAgent, floating: Bool, submit: @escaping () -> Void) {
         self.agent = agent
@@ -333,6 +461,11 @@ private struct CoreComposer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if !files.items.isEmpty { attachments }
+            if agent.draft.hasSuffix("/") || agent.draft.hasSuffix("@") {
+                Button(agent.draft.hasSuffix("/") ? "Skills & Commands" : "Mention a file") {
+                    if agent.draft.hasSuffix("/") { commands = true } else { context = true }
+                }.font(.subheadline)
+            }
             ZStack(alignment: .topLeading) {
                 if agent.draft.isEmpty {
                     Text(floating ? "Plan, ask, build..." : "Draft a task, message...")
@@ -345,12 +478,13 @@ private struct CoreComposer: View {
                 Button { context = true } label: {
                     CoreIcon.add.image().frame(width: 38, height: 38).background(.quaternary, in: Circle())
                 }.accessibilityLabel("Add context").accessibilityIdentifier("composer.addContextButton")
-                Button { query = ""; models = true } label: {
-                    HStack(spacing: 5) { Text("Auto"); CoreIcon.chevronDown.image(13) }
-                        .font(.subheadline.weight(.medium)).frame(minHeight: 40)
-                }.accessibilityIdentifier("composer.modelButton")
+                Button { commands = true } label: {
+                    Image(systemName: "command").frame(width: 32, height: 38)
+                }.accessibilityLabel("Skills & Commands")
                 Spacer()
                 Text("Local preview").font(.caption2).foregroundStyle(.secondary)
+                Button { voice = true } label: { Image(systemName: "mic").frame(width: 32, height: 38) }
+                    .accessibilityIdentifier("composer.recordButton")
                 Button(action: submit) {
                     CoreIcon.arrowUp.image(20).foregroundStyle(Color(uiColor: .systemBackground))
                         .frame(width: 38, height: 38).background(Color.primary, in: Circle())
@@ -358,6 +492,7 @@ private struct CoreComposer: View {
                 .disabled(!canSubmit).opacity(canSubmit ? 1 : 0.3)
                 .accessibilityLabel("Add local message").accessibilityIdentifier("composer.sendButton")
             }
+            ComposerControls(mode: $agent.mode, model: $agent.model, runtime: $agent.runtime)
         }
         .padding(12).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 26))
         .overlay { RoundedRectangle(cornerRadius: 26).stroke(.quaternary, lineWidth: 0.5) }
@@ -380,22 +515,8 @@ private struct CoreComposer: View {
             }
             .modifier(AttachmentPickerAdapter(files: files)).presentationDetents([.medium, .large])
         }
-        .sheet(isPresented: $models) {
-            NavigationStack {
-                List {
-                    if query.isEmpty || "Auto".localizedCaseInsensitiveContains(query) {
-                        Button { models = false } label: {
-                            HStack { Text("Auto"); Spacer(); CoreIcon.check.image() }
-                        }
-                    }
-                    Text("Local preview · No models connected")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                .searchable(text: $query, prompt: "Models...")
-                .navigationTitle("Model").navigationBarTitleDisplayMode(.inline)
-                .toolbar { Button("Close") { models = false }.accessibilityIdentifier("modelsSheet.close") }
-            }.presentationDetents([.medium, .large]).accessibilityIdentifier("modelsSheet.sheet")
-        }
+        .sheet(isPresented: $voice) { VoicePanel(draft: $agent.draft) }
+        .sheet(isPresented: $commands) { CommandPicker(draft: $agent.draft) }
     }
 
     private var attachments: some View {

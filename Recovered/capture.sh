@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -euxo pipefail
 cd "$(dirname "$0")"
 mkdir -p Captures
 xcrun simctl list devices available
@@ -13,7 +13,7 @@ xcodebuild -project Recovered.xcodeproj -scheme Recovered -configuration Debug \
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" SimBuild/Build/Products/Debug-iphonesimulator/Recovered.app
 app=dev.zongruichd.Recovered
-for screen in ${SCREENS:-inbox dark}; do
+for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation}; do
   style=light
   if [[ "$screen" == dark ]]; then style=dark; fi
   xcrun simctl ui "$device" appearance "$style"
