@@ -130,7 +130,8 @@ assert api_settings.exists()
 api_code=api_settings.read_text(encoding='utf8')
 assert all(token in api_code for token in ['APIConfiguration', 'SecItemCopyMatching', 'APISettingsView', 'profile.apiSettings'])
 runtime_code=(src/'ComposerRuntime.swift').read_text(encoding='utf8')
-assert all(token in runtime_code for token in ['ComposerRuntime', 'slashCommands', 'mentionQuery', 'composer.sendButton', 'URLSession.shared.data'])
+assert all(token in runtime_code for token in ['ComposerRuntime', 'slashCommands', 'mentionQuery', 'composer.sendButton'])
+assert 'URLSession' not in runtime_code and 'URLRequest' not in runtime_code
 for name,digest in json.loads((root/'Tools/pierre-hashes.json').read_bytes()).items():
     assert hashlib.sha256((src/(name+'.bin')).read_bytes()).hexdigest()==digest
 assert 'PierreHost()' in (src/'Bodies/_PierreDiffBridge.swift').read_text(encoding='utf8')

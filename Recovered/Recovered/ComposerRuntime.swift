@@ -44,27 +44,10 @@ final class ComposerRuntime: ObservableObject {
         let prompt = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !prompt.isEmpty, !isSending else { return }
         text = ""
-        isSending = true
-        Task { await request(prompt) }
-    }
-
-    private func request(_ prompt: String) async {
-        defer { isSending = false }
-        guard let url = URL(string: APIConfiguration.shared.baseURL.trimmingCharacters(in: .whitespacesAndNewlines) + "/chat/completions") else {
-            lastResponse = "Invalid API URL"
-            return
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        if !APIConfiguration.shared.apiKey.isEmpty { request.setValue("Bearer \(APIConfiguration.shared.apiKey)", forHTTPHeaderField: "Authorization") }
-        request.httpBody = try? JSONSerialization.data(withJSONObject: ["model": APIConfiguration.shared.model, "messages": [["role": "user", "content": prompt]]])
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode ?? 0 < 400 else { lastResponse = "API request failed"; return }
-            let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
-            lastResponse = ((object?["choices"] as? [[String: Any]])?.first?["message"] as? [String: Any])?["content"] as? String ?? String(data: data, encoding: .utf8) ?? ""
-        } catch { lastResponse = error.localizedDescription }
+        // The recovered iOS build owns the UI only. Model execution is provided by
+        // the companion desktop application, so this action deliberately performs
+        // no network request or credential use on the phone.
+        lastResponse = ""
     }
 }
 
