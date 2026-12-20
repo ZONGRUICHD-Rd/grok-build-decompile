@@ -85,7 +85,11 @@ func LocalBinding<Value, Content: View>(_ initial: Value, content: @escaping (Bi
 struct RecoveredApp: App {
     var body: some Scene {
         WindowGroup {
-            Projection().start(ProcessInfo.processInfo.environment["RECOVER_VIEW"] ?? "InboxView")
+            if let name = ProcessInfo.processInfo.environment["RECOVER_VIEW"], name != "CoreUI" {
+                Projection().start(name)
+            } else {
+                CoreInbox()
+            }
         }
     }
 }

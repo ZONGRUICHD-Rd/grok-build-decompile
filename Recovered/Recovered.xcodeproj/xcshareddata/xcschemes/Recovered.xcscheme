@@ -11,7 +11,7 @@
   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" debugServiceExtension="internal" allowLocationSimulation="YES">
     <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="A00000000000000000000005" BuildableName="Recovered.app" BlueprintName="Recovered" ReferencedContainer="container:Recovered.xcodeproj"/></BuildableProductRunnable>
   <EnvironmentVariables>
-      <EnvironmentVariable key="RECOVER_VIEW" value="InboxView" isEnabled="YES"/>
+      <EnvironmentVariable key="RECOVER_VIEW" value="CoreUI" isEnabled="YES"/>
       <EnvironmentVariable key="RECOVER_DIAGNOSTICS" value="1" isEnabled="YES"/>
       <EnvironmentVariable key="RECOVER_CANDIDATES" value="0" isEnabled="YES"/>
       <EnvironmentVariable key="RECOVER_ICON_ORDER" value="0" isEnabled="YES"/>

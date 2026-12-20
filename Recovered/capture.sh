@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p Captures
+xcrun simctl list devices available
+device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
+devices=json.load(sys.stdin)["devices"]
+print(next(d["udid"] for k in sorted(devices, reverse=True) if "iOS-26" in k for d in devices[k] if d["name"].startswith("iPhone") and "Max" not in d["name"]))')
+xcrun simctl boot "$device" || xcrun simctl bootstatus "$device"
+xcodebuild -project Recovered.xcodeproj -scheme Recovered -configuration Debug \
+  -destination "platform=iOS Simulator,id=$device" -derivedDataPath SimBuild \
+  CODE_SIGNING_ALLOWED=NO build >SimBuild.log || { grep -C 3 'error:' SimBuild.log; exit 1; }
+xcrun simctl bootstatus "$device" -b
+xcrun simctl install "$device" SimBuild/Build/Products/Debug-iphonesimulator/Recovered.app
+app=dev.zongruichd.Recovered
+for screen in ${SCREENS:-inbox dark}; do
+  style=light
+  if [[ "$screen" == dark ]]; then style=dark; fi
+  xcrun simctl ui "$device" appearance "$style"
+  SIMCTL_CHILD_RECOVER_CAPTURE="$screen" xcrun simctl launch --terminate-running-process "$device" "$app"
+  sleep 4
+  xcrun simctl io "$device" screenshot "Captures/$screen.png"
+  xcrun simctl terminate "$device" "$app"
+done
