@@ -1,0 +1,395 @@
+{
+  "members": 95,
+  "files": [
+    {
+      "path": "Payload/Grok Build.app/_CodeSignature/CodeResources",
+      "bytes": 31027,
+      "sha256": "29438fafcc8dbf3b303944cc1b6dfe96cc5b43501dbde162ac2999c4a0212128"
+    },
+    {
+      "path": "Payload/Grok Build.app/Info.plist",
+      "bytes": 6746,
+      "sha256": "dd77ff49074c18ec62acc5a3bf9111f3d39d1983ce31443b484e35b897b9720e"
+    },
+    {
+      "path": "Payload/Grok Build.app/cursor-ios",
+      "bytes": 359051104,
+      "sha256": "59ddac039c1d0ff36ce805c048c9e312fc68adcb1b0c38ae8a4b1130e58aa32e"
+    },
+    {
+      "path": "Payload/Grok Build.app/acknowledgements.json",
+      "bytes": 101422,
+      "sha256": "43faef2c04d435484fdd50ffd1f8ea2082ab2773c2421a4568e6eef84907ae37"
+    },
+    {
+      "path": "Payload/Grok Build.app/AppIcon-Light60x60@2x.png",
+      "bytes": 10210,
+      "sha256": "0522fec94c35a9b24be548242ec22be52b9f0419f62d20bdd0517a7cd72f0f1c"
+    },
+    {
+      "path": "Payload/Grok Build.app/Metadata.appintents/version.json",
+      "bytes": 43,
+      "sha256": "2cd2ffeeab17d17c04548fbb29776d998e838ca413e98a06c68147fd8de241c6"
+    },
+    {
+      "path": "Payload/Grok Build.app/Metadata.appintents/extract.actionsdata",
+      "bytes": 5282,
+      "sha256": "0f1475fc23376a9d90165848091f9cdc8be90f4478cd4648f5d83a70b072531b"
+    },
+    {
+      "path": "Payload/Grok Build.app/PlugIns/cursor_activity_widget.appex/_CodeSignature/CodeResources",
+      "bytes": 3380,
+      "sha256": "fa41569c056e9bbbf69a779ef90a61b21daa78e92c7b37b53b3a81bb60176784"
+    },
+    {
+      "path": "Payload/Grok Build.app/PlugIns/cursor_activity_widget.appex/cursor_activity_widget",
+      "bytes": 5715232,
+      "sha256": "5d8f2c82979202b0083fd4e1e5ba716b0ad3dc47a05746da6411fe821cbe7242"
+    },
+    {
+      "path": "Payload/Grok Build.app/PlugIns/cursor_activity_widget.appex/Assets.car",
+      "bytes": 233272,
+      "sha256": "daa1d7f309037d2fefc571330705858bd9d2565c3f7ebb8dbf80ab94746a0e79"
+    },
+    {
+      "path": "Payload/Grok Build.app/PlugIns/cursor_activity_widget.appex/Cursor Icons 16.ttf",
+      "bytes": 344804,
+      "sha256": "b2ae3586128ce9b309dfc8b584a1ce78575754085ea02ff7c6e5e5b695da8552"
+    },
+    {
+      "path": "Payload/Grok Build.app/PlugIns/cursor_activity_widget.appex/Info.plist",
+      "bytes": 907,
+      "sha256": "b81786d25d7199a96b952a5f4d873102cf625381c740c9f46f33b9537e8f38ca"
+    },
+    {
+      "path": "Payload/Grok Build.app/CursorGothic-Bold.ttf",
+      "bytes": 144616,
+      "sha256": "23d15d49a2ad5d10f646c545b9c15fc4b97af0df00e83a8aa2aeb24ca6e8e78e"
+    },
+    {
+      "path": "Payload/Grok Build.app/shiki-bundle.js",
+      "bytes": 2632325,
+      "sha256": "976c603b6004a7d42130254fb14c72d6136e2ae6c1b307127bb418eb5a3a2f69"
+    },
+    {
+      "path": "Payload/Grok Build.app/SwiftProtobuf_SwiftProtobuf.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 373,
+      "sha256": "a07418e5fe128e224cd37964bc21c503b7aa2f575e7b4927468478ad873214fe"
+    },
+    {
+      "path": "Payload/Grok Build.app/SwiftProtobuf_SwiftProtobuf.bundle/Info.plist",
+      "bytes": 439,
+      "sha256": "629b4164264ef2b6265a94f1109c8c922e82bc8bd19b8ad57f6c9f4bfd2dda58"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/languages.json",
+      "bytes": 4957,
+      "sha256": "e5905351eaee5b136a9b589dbcd0c96770523dacd1b976303f9184bccbf13d37"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/text.html.markdown.json",
+      "bytes": 90841,
+      "sha256": "1cc4d74d6f3890fdd282c0c06943e9449f00a562dba7c7d7f64ce0911bedf1c3"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.tsx.json",
+      "bytes": 228681,
+      "sha256": "e586b139874a41a992019ce2d5268abd88f2fd7ac96d3e03980a83ee68f7d029"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.regexp.python.json",
+      "bytes": 12289,
+      "sha256": "f742f660b59b463a8acf6d17c831c329cefd8f5be9786d780f4832163ce8e0af"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.cs.json",
+      "bytes": 150235,
+      "sha256": "6be17e56f7cf495fd7bbc9a9484e455d5df1efdb0256f3dc595e5d9040cc0eb2"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.zig.json",
+      "bytes": 8670,
+      "sha256": "109b561fe38adb2bf9961089e42212ed27e160ab4178dfb5ec4c377cbe2a402f"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.js.jsx.json",
+      "bytes": 230937,
+      "sha256": "725cc810a673769b84fd265f8b9dc0f266e966a98339e6c324fdb81c0cf53a6c"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.lua.json",
+      "bytes": 26902,
+      "sha256": "06b553aa2b7372a49ccb0f9b8d099d86d1e8703eb13096b199719ca31765ada7"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.ruby.json",
+      "bytes": 73834,
+      "sha256": "7b9dba210179b6a274c07334aa16ee6ff050fc2b8b1c5d82a47a48acb3b1be74"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.kotlin.json",
+      "bytes": 13921,
+      "sha256": "98ff24cc7c5bb25c9cc63c2481a2bfa566087d42b138ff0cb3fa04588b6e4c22"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.python.json",
+      "bytes": 108099,
+      "sha256": "ae5e150b06d64e2b88b027eb44c410b9fa86b80a9e5b78f480e6c9706087b781"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/text.xml.json",
+      "bytes": 8783,
+      "sha256": "590bdfa91ae4d1444bf46299a668377d28fbecbc7d38c811e7426bbbab90f3a9"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.shell.json",
+      "bytes": 66192,
+      "sha256": "1482115ba6e68207a32c6f6fe3edc48c3612a2120ba47d7f38573bdb82d16f66"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.cpp.json",
+      "bytes": 617220,
+      "sha256": "a888d204388fbd5e2bf0ea63631aaf3c910b8ad677e401756fbeb8d51494c3f0"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.scala.json",
+      "bytes": 43364,
+      "sha256": "f1854a3cc24ef45ad9430d8d5bf2ac95a8c0c02d965c099763869f14ef47825d"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.r.json",
+      "bytes": 11360,
+      "sha256": "80cebf06f5620e94d38fcc4acfa03e893b6bc2dce275aab58e979df85d6fc21a"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.diff.json",
+      "bytes": 3688,
+      "sha256": "a711eda13cbf7abe386bf729dc088e127613641f2d0d1a28b62a9fece2877756"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.java.json",
+      "bytes": 48959,
+      "sha256": "c2d622b901b19119f2b3469583ef50fe6998788c179c0d3bbd7a0eab019378cb"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.glsl.json",
+      "bytes": 3813,
+      "sha256": "c0b2359b89f2f8cde1ecf3f35e9bf9958dc8c138b086a65ced07a1eb5921cc5d"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/text.haml.json",
+      "bytes": 13646,
+      "sha256": "3d43240345f037587e0a0e4ae1a25552d651694420f6fccdcea74fff9ebc4fad"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/text.html.basic.json",
+      "bytes": 100173,
+      "sha256": "1c6797c5a932913b30320b7beea0f5a5c6e32193f81d6b2778dd5e92b9eebfe0"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.js.json",
+      "bytes": 227994,
+      "sha256": "c85fe478e27233305f5329995c97fd1baa53196124496442aef126e0c8035c4c"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.go.json",
+      "bytes": 89597,
+      "sha256": "c1b388e5a7a8b13e2feb9465cee20e8f3718b99d19b5003d193c10e81591a999"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.haskell.json",
+      "bytes": 66913,
+      "sha256": "9ed6bd7bf65fe214f17320da9aa0e8cbb4021b4f856fe503766d339c9e3cb01a"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.graphql.json",
+      "bytes": 30843,
+      "sha256": "aa6606254f5c63ed82c5aed2e3f23a163d5d77dabfbef8f5e67fc59e1dd56d10"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.dart.json",
+      "bytes": 13007,
+      "sha256": "da1609331d897acf283dcded56e6e58e71953d16bb0653c643dc0da02633dcc0"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.rust.json",
+      "bytes": 26888,
+      "sha256": "7e8a72e1f1289a7a1edca1e759f8977f83602d6e1ce80d88c32b0e3554fdd4e7"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.json.json",
+      "bytes": 4648,
+      "sha256": "f726cfcd953e00567c714a93c15a6227ef7bdb92c939cb07217e036ef5716dc0"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.css.json",
+      "bytes": 72850,
+      "sha256": "38e812e369fbe15b96b73d5bc7fd0f995693e02100cce525c5f2831eb50bd6fc"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.php.json",
+      "bytes": 154832,
+      "sha256": "3bbdb6bedd57185fbf4d8dc4c5be8eaff235d8cc4949ee31e23ad0781d0de620"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.c.json",
+      "bytes": 119968,
+      "sha256": "b397b0d4c660c94e5635ed93447010ccd6da9ff12bac0a56df27f52778bb91af"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.swift.json",
+      "bytes": 133766,
+      "sha256": "20b7733d7db2cacbab797b142c451fcd94d51f59be3192949c27cda751102d84"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.ts.json",
+      "bytes": 230282,
+      "sha256": "fce5950a2510440beb449530b79ace103b5da8648b37f1bc96f71487b1b1a4bb"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.cpp.embedded.macro.json",
+      "bytes": 340757,
+      "sha256": "adfd926e7475924ca9df8241cf1704292a1adcad567555e34ec777b393ece9c0"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.sql.json",
+      "bytes": 28819,
+      "sha256": "6ee8e280db3933025eb81f74b8725dfdc11e1caf7fa1b95486d65c64a2dc7f13"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Grammars/source.yaml.json",
+      "bytes": 16522,
+      "sha256": "3248afa7df019d97eb5f0744ae5cdc2a16a905cd1fc2131105c65b60242e06ed"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Themes/pierre-light.json",
+      "bytes": 42845,
+      "sha256": "9ea7ff1f5b2e6e9b4bda7d1871e5a7308579f5bcf84b50da7b08ce30b31a48f2"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Themes/cursor-light-modern.json",
+      "bytes": 3721,
+      "sha256": "9ea1f423042fa6811728682be6eb986e3f001f6a4a243cab9d48d4a28a793319"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Themes/cursor-dark-modern.json",
+      "bytes": 9548,
+      "sha256": "6f5b889a9882e8351c2d7e0d4da4870b39f1c23060579ad0c8c59d7887df9d61"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Themes/pierre-dark.json",
+      "bytes": 42843,
+      "sha256": "a1dd6c709d5f5df42215facc4ea7abfc19d068be1aeea43cd1b7ce7a0325ec6d"
+    },
+    {
+      "path": "Payload/Grok Build.app/SyntaxHighlighting.bundle/Info.plist",
+      "bytes": 412,
+      "sha256": "fe9c715b71c135bffbc0b9a43cdecce27e6cb363a6b85409085e20f28074c156"
+    },
+    {
+      "path": "Payload/Grok Build.app/GrokAppProtection.bundle/ProtectionManifest.json",
+      "bytes": 20762,
+      "sha256": "26cd264018ba1c2ba248475f601bcc808f4f868cbb06a0615b66310bdcee6b90"
+    },
+    {
+      "path": "Payload/Grok Build.app/GrokAppProtection.bundle/Info.plist",
+      "bytes": 409,
+      "sha256": "d254875a50d5b91d9bdaae193b6e4ad7f6881065fb4120c2c5eeea7e82e18ddc"
+    },
+    {
+      "path": "Payload/Grok Build.app/pierre-bundle.css",
+      "bytes": 3144,
+      "sha256": "8762036f10728adf2d40f8abd85a3722d774ce37b4a886d7ee2cecfd731a5fb3"
+    },
+    {
+      "path": "Payload/Grok Build.app/Assets.car",
+      "bytes": 19497416,
+      "sha256": "b6da13dc5e4ab29c53be3ee6081a894753a3feb2700e1895f2243516f0ac5cd0"
+    },
+    {
+      "path": "Payload/Grok Build.app/Cursor Icons 16.ttf",
+      "bytes": 344804,
+      "sha256": "b2ae3586128ce9b309dfc8b584a1ce78575754085ea02ff7c6e5e5b695da8552"
+    },
+    {
+      "path": "Payload/Grok Build.app/AppIcon-Light76x76@2x~ipad.png",
+      "bytes": 14418,
+      "sha256": "c4a2e2ab5d633ee07c56d3ebbba208a2727ed89f258b0860a48587ef6c85c541"
+    },
+    {
+      "path": "Payload/Grok Build.app/PrivacyInfo.xcprivacy",
+      "bytes": 2448,
+      "sha256": "01b0f4f838b10b017e8f0c43e3d8255c7a4c5c84640c424e437d0d25203aa9d4"
+    },
+    {
+      "path": "Payload/Grok Build.app/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib",
+      "bytes": 2301,
+      "sha256": "70853c4c7ad20ddd89630eff583d9eb1a792bf3358ba8c8282d81bea527f9442"
+    },
+    {
+      "path": "Payload/Grok Build.app/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib",
+      "bytes": 924,
+      "sha256": "54f3637f671feba5f19e82ec4f4a7fb448bb3cfc0fb180f089aa571fc8f053e2"
+    },
+    {
+      "path": "Payload/Grok Build.app/LaunchScreen.storyboardc/Info.plist",
+      "bytes": 258,
+      "sha256": "1f255d5cc53b531e3f29a9406a8df49a958e2bf9443d3e20bd8374f707f7d5c8"
+    },
+    {
+      "path": "Payload/Grok Build.app/pierre-bundle.js",
+      "bytes": 9989256,
+      "sha256": "e8942e6093619aa2cff47e0cdc07fd69650e934230f3d342253c452a8308c108"
+    },
+    {
+      "path": "Payload/Grok Build.app/GRDB_GRDB.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 397,
+      "sha256": "17784da62e51f74c5859df32fe402e01e25cdf6f797a4add06e2a3ce15c911f4"
+    },
+    {
+      "path": "Payload/Grok Build.app/GRDB_GRDB.bundle/Info.plist",
+      "bytes": 383,
+      "sha256": "c47bc19a63bcbd1fefb9b376a932e05eb71ea63e2adc86a6d9661a1c82438ad4"
+    },
+    {
+      "path": "Payload/Grok Build.app/pierre-worker.js",
+      "bytes": 268429,
+      "sha256": "39e915115caed3f0b161b619c9e5a31afbcd807789568e1a7f666b0969308cb7"
+    },
+    {
+      "path": "Payload/Grok Build.app/Frameworks/Sentry.framework/_CodeSignature/CodeResources",
+      "bytes": 3010,
+      "sha256": "3ae7155ac566e6aab6932b7b50fc7bbea920cb9226a88cf83d53e5236e285f02"
+    },
+    {
+      "path": "Payload/Grok Build.app/Frameworks/Sentry.framework/PrivacyInfo.xcprivacy",
+      "bytes": 2108,
+      "sha256": "118b16e0e97ffe8b6f1f01b7e04f68e5da764474a4d39d2933b0eeaef3cdc0ca"
+    },
+    {
+      "path": "Payload/Grok Build.app/Frameworks/Sentry.framework/Sentry",
+      "bytes": 35536,
+      "sha256": "9a70c2e093673f20e0c90835696c55a20f8c4b364f5cd20e23af649b3f5a3d2a"
+    },
+    {
+      "path": "Payload/Grok Build.app/Frameworks/Sentry.framework/Info.plist",
+      "bytes": 743,
+      "sha256": "3a81fc50ab03d0519cccdcff2de8c746f1cd7186a4a285cc1c1213e2d4a195ec"
+    },
+    {
+      "path": "Payload/Grok Build.app/pierre-shell.html",
+      "bytes": 1906,
+      "sha256": "2e9712e0f44391c8765b9e3176d1eada4bbe0d90791bb7ca5c342d4059b74b15"
+    },
+    {
+      "path": "Payload/Grok Build.app/PkgInfo",
+      "bytes": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Payload/Grok Build.app/CursorGothic-Regular.otf",
+      "bytes": 89460,
+      "sha256": "a1724c3c27f2bfb55581b2551f63a4966c2443a73261f0458cbd8e8a82773905"
+    }
+  ]
+}

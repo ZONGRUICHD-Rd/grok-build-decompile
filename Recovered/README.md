@@ -2,7 +2,38 @@
 
 在 Mac 上用 Xcode 26 或兼容版本打开 Recovered.xcodeproj，选择 Recovered 和 iOS 26 模拟器运行。也可在本目录执行 `sh check.sh` 做模拟器编译检查。工程的部署版本是生成时的选择，不能据此判断原包使用哪个 Xcode。Windows 侧仅验证语法、工程结构和提取数据。
 
-## 本地附件
+## 默认主界面 CoreUI
+
+在 Inbox 输入文字或添加附件，点向上箭头建立本地预览会话。返回后可以继续输入、置顶或搜索。聊天、草稿和附件仅在当前进程内保留。模型页只显示 Auto，未接入手机端模型 API，也不会生成模拟回复。
+
+- 从首页的 New Project 和 Add Workspace 分别进入项目、工作区编辑。长按工作区行可管理已有记录。工作区信息与外观偏好保存在本机。没有连接代码托管服务。
+- 长按会话可改名或归档。长按首页头像可查看归档和置顶。进入 All Agents 后点击右上角筛选按钮，可调整分组显示。宽屏会出现侧边栏。
+- 在会话中点文档按钮查看本地附件、源码与 diff。符合格式的单文件补丁直接传入 Pierre，其他补丁可用原生视图查看。会话菜单提供 Agent Details、计划、待办、后续消息与 Side Chats。长按消息可复制、选择文本或加入计划。
+- 加号可导入文件、照片、视频和截图。支持相机的设备可拍照。长按已附加的图片可进入 Markup。麦克风只在用户启动听写后申请权限，需要设备支持本地语音识别。MCP 和用量页只显示未连接状态。
+- Remote Control 的配对引导和授权等待页均为本地预览。Preview Mac 和 Inbox 共用本地会话。Check Again 仅切换模拟状态，不会连接电脑。
+- 账号登录、云端 Agent、真实远控、在线支付、实时通话、推送、Live Activity 小组件和服务端 PR 操作未接入。旧 APISettings 与 ComposerRuntime 没有接入界面。
+
+## 原包证据与生成范围
+
+Tools/unpack_ui.py 校验完整解包文件并生成 package-39475.json 和 ui-identifiers.json。原版可执行文件不会打包进重写工程。core-ui.json 保留 11 个视图的函数引用及 197 个字符串偏移。独立字符串只能证明文案或标识存在。图标、字体、颜色资源和 Pierre 页面依赖同一构建的素材，按其授权范围使用。
+
+[界面结构索引](VIEW-EVIDENCE.md) 汇总每个组件的字段数量、描述符和 getter。ui-symbols-39475.json 记录两个可执行文件中按外层类型名关联的 23,616 条 Swift 代码符号，包含编译器生成的函数。
+
+swift-types-39475.json 收录主程序 20,294 条和 WidgetKit 扩展 432 条 Swift 类型记录。分别合并重复指针后保留 20,200 和 431 个描述符。主程序的 608 条 Body 中，602 条映射到生成视图，另外 6 条来自 Sentry 和 Dependencies。扩展有 155 条 Body，其中 70 条来自 CursorActivityWidgetExtension，85 条来自 CursorUI。扩展仅建立类型、字段和内部引用索引，未作为系统小组件打包。结构和字段索引不能重建全部方法逻辑。
+
+手写模块与自动生成的 Bodies 分开维护。ViewIndex.json 提供 12 个模块、602 个结构与 1065 条引用关系，365 个结构定位了 getter。Component Browser 可以按模块或类型检索，并跳到子组件。原始视图缺少上下文时可能留白或显示诊断标记。组件索引不代表交互完成率。Inbox 和 All Agents 的图标调用点、截图测量和已知差异见 [对照记录](INBOX.md)。其余视图缺少相同的官方截图对照。
+
+## 首页数据与构建
+
+正式 Actions 产物不包含个人账户、远程会话、截图或标题。用户提供的界面截图中含有项目和会话数据，复核这些内容可用 Tools/local_snapshot.py 生成单独的未签名本地预览。输入 JSON 只支持 project 字符串、open 和 read 两个标题数组。再次启动时从该资源恢复示例标题。它不会加载消息正文，也不会连接官方服务。打开深色外观可与参考图对照。
+
+```sh
+python3 Tools/local_snapshot.py Recovered.ipa InboxContent.json LocalPreview.ipa
+```
+
+## 原始结构预览中的附件
+
+
 
 将 RECOVER_VIEW 设为 Composer，从输入栏的加号进入 Context。生成器读取 0xb68b20 的构造参数、六个菜单枚举分支及附件类型，按选择器状态绑定 Photos、Videos 和 Files。相机、截图分类和 MCP Servers 仍禁用。加号使用原字体和字号，按钮外观尚未完整恢复。
 
@@ -10,7 +41,7 @@
 
 ## 切换视图
 
-默认从 InboxView 进入。打开 Recovered/Bodies 下的 Swift 文件，在 Debug 下用 Canvas 预览单个类型。也可以在 Product → Scheme → Edit Scheme → Run → Arguments 的环境变量中修改以下选项，然后重新运行。
+默认从 CoreUI 进入。将 RECOVER_VIEW 改为 InboxView 可单独检查生成树。打开 Recovered/Bodies 下的 Swift 文件，在 Debug 下用 Canvas 预览单个类型。也可以在 Product → Scheme → Edit Scheme → Run → Arguments 的环境变量中修改以下选项，然后重新运行。
 
 - RECOVER_VIEW 可填 Composer、ModelsSheet、ChatRowContent 等，完整名称见 mapping.json。单独预览依赖外部内容的修饰器可能为空。
 - RECOVER_DIAGNOSTICS 默认 1。双括号 ⟦…⟧ 标记无法恢复的内容。设为 0 后会隐藏，部分页面会留白。
@@ -66,14 +97,20 @@ ImagePasteTextView.paste（0xc72678）在 0xc72744 调用图片回调。适配�
 
 ## 重跑
 
-在解压目录的根目录执行以下命令。保留随包工程作为工程配置模板，生成前备份手动改过的输出文件。包中没有 IPA。如只调整 Swift 映射，可将 Recovered/bodies.json 复制为 Tools/bodies.json，跳过第一条命令。
+工程包带有生成所需的两份 bodies.json。仅调整 Swift 生成逻辑时，跳过所有需要原 IPA 参数的命令、index_types.py 和 index_ui_symbols.py。完整解包写入 .build/source-39475，已存在的不同内容不会被覆盖。
 
 ```sh
+python3 Tools/unpack_ui.py "/path/to/Grok Build_1.24.1_decrypted.ipa"
 python3 Tools/recover_body.py "/path/to/Grok Build_1.24.1_decrypted.ipa"
 python3 Tools/generate_swift.py
+python3 Tools/index_types.py
+python3 Tools/index_ui_symbols.py
+python3 Tools/extract_core_ui.py "/path/to/Grok Build_1.24.1_decrypted.ipa"
 python3 -m pip install tree-sitter tree-sitter-swift pbxproj
 python3 Tools/check_recovered.py
+python3 Tools/check_ipa.py "/path/to/Recovered.ipa"
 sh Recovered/check.sh
+bash Recovered/capture.sh
 ```
 
-前两步只需要 Python 3.10+ 标准库。第三步安装静态核验依赖。最后一步需要 Mac 和 Xcode。
+最后两步需要 Mac、Xcode 26 和 iOS 26 模拟器。capture.sh 支持 FORM=iPad 和 SCREENS="inbox conversation" 选项。截图状态只在 Debug 模拟器中注入。工作流将未签名设备 IPA 和模拟器截图分别作为 Actions artifacts 保存，不自动发布 Release。IPA 需要使用自己的开发者身份和描述文件签名后才能真机安装。
