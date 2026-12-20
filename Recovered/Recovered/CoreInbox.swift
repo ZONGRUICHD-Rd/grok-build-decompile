@@ -585,7 +585,7 @@ private struct RemoteSessionConversation: View {
                 do {
                     try await service.sendMessage(sessionID: session.id, content: text)
                     await loadTimeline()
-                } catch { error = error.localizedDescription }
+                } catch let caught { error = caught.localizedDescription }
             }
         }
         .task { await loadTimeline() }
