@@ -16,6 +16,17 @@ enum CoreIcon: String {
     case search = ""
     case account = ""
     case clock = ""
+    case agentsSwarm = ""
+    case review = ""
+    case bellDot = ""
+    case home = ""
+    case gitPullRequest = ""
+    case listFilter = ""
+    case folderPlus = ""
+    case chevronRight = ""
+    case mic = ""
+    case waveform = ""
+    case deviceDesktop = ""
     func image(_ size: CGFloat = 18) -> some View {
         Text(verbatim: rawValue).font(.custom("CursorIcons16-Regular", size: size)).accessibilityHidden(true)
     }

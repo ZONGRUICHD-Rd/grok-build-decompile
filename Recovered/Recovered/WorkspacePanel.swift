@@ -1813,3 +1813,52 @@ private extension View {
             .wpfListRow()
     }
 }
+
+struct InboxDirectory {
+    fileprivate let workspaces: [WPFWorkspace]
+    init(data: String) {
+        workspaces = (try? JSONDecoder().decode([WPFWorkspace].self, from: Data(data.utf8))) ?? []
+    }
+    var names: [String] {
+        var existing = Set<String>()
+        return (["No Repo"] + workspaces.map(\.name)).filter { existing.insert($0).inserted }
+    }
+    var projects: [String] {
+        var existing = Set<String>()
+        return workspaces.flatMap { $0.projects.map(\.name) }.filter { existing.insert($0).inserted }
+    }
+}
+
+// The inbox and workspace editor read and update the same local records.
+struct InboxEditor: View {
+    let project: Bool
+    @Binding var data: String
+    @Binding var selection: String
+    @State private var initial = UUID()
+    private var records: [WPFWorkspace] { InboxDirectory(data: data).workspaces }
+    private var choices: [WPFWorkspace] {
+        records.isEmpty ? [WPFWorkspace(id: initial, name: "No Repo", folderPath: "")] : records
+    }
+    var body: some View {
+        if project {
+            WPFProjectEditorSheet(workspaces: choices,
+                initialWorkspaceID: choices.first(where: { $0.id.uuidString == selection })?.id ?? choices[0].id,
+                project: nil, allowsWorkspaceSelection: true) { id, value in
+                    var items = choices
+                    guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+                    items[index].projects.append(value)
+                    save(items, selected: id)
+                }
+        } else {
+            WPFWorkspaceEditorSheet(workspace: nil) { item in
+                save(records + [item], selected: item.id)
+            }
+        }
+    }
+    private func save(_ items: [WPFWorkspace], selected: UUID) {
+        if let json = try? JSONEncoder().encode(items) {
+            data = String(decoding: json, as: UTF8.self)
+            selection = selected.uuidString
+        }
+    }
+}

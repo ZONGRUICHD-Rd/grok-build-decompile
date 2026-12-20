@@ -14,9 +14,9 @@ xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" SimBuild/Build/Products/Debug-iphonesimulator/Recovered.app
 app=dev.zongruichd.Recovered
 data=$(xcrun simctl get_app_container "$device" "$app" data)
-for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation context commands model runtime usage voice review details side search customize components}; do
+for screen in ${SCREENS:-dark all-agents inbox context expanded conversation}; do
   style=light
-  if [[ "$screen" == dark ]]; then style=dark; fi
+  if [[ "$screen" != inbox ]]; then style=dark; fi
   xcrun simctl ui "$device" appearance "$style"
   SIMCTL_CHILD_RECOVER_CAPTURE="$screen" xcrun simctl launch --terminate-running-process "$device" "$app"
   set +x

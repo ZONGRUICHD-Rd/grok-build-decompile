@@ -79,7 +79,7 @@ jobs:
         env:
           FORM: ${{ matrix.form }}
         run: |
-          if [[ "$FORM" == iPad ]]; then export SCREENS="inbox agents conversation profile workspace"; fi
+          if [[ "$FORM" == iPad ]]; then export SCREENS="dark all-agents"; fi
           bash capture.sh
       - uses: actions/upload-artifact@v4
         if: always()

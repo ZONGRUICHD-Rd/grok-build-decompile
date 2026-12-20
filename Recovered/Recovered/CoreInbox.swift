@@ -14,6 +14,7 @@ private final class PreviewAgent: ObservableObject, Identifiable {
     let id = UUID()
     let files = LocalFiles()
     @Published var name = ""
+    var group: AgentGroup = .read
     @Published var sideChats: [PreviewAgent] = []
     @Published var plan = ""
     @Published var followups: [String] = []
@@ -38,24 +39,29 @@ private final class PreviewAgent: ObservableObject, Identifiable {
 }
 
 private enum CoreRoute: Hashable {
-    case all, pinned, archived, computer, chat(UUID)
+    case all, status(AgentGroup), project(String), workspace(String), pinned, archived, computer, chat(UUID)
 }
 
 private enum CoreSheet: String, Identifiable {
-    case search, profile, trust, workspace, customize, introduction, components
+    case search, profile, trust, workspace, newWorkspace, newProject, customize, introduction, components
     var id: String { rawValue }
 }
 
 @MainActor
 struct CoreInbox: View {
     @State private var path: [CoreRoute] = []
-    @State private var agents: [PreviewAgent] = []
+    @State private var agents: [PreviewAgent] = InboxContent.initialAgents()
+    @State private var folded: Set<AgentGroup> = []
+    @State private var groupFilter: AgentGroup?
+    @State private var refreshing = false
+    @AppStorage("cursorIOS.workspacePanel.workspaces.v1") private var workspaceData = ""
+    private var directory: InboxDirectory { InboxDirectory(data: workspaceData) }
     @State private var pinned: Set<UUID> = []
     @State private var archived: Set<UUID> = []
     @State private var editing: PreviewAgent?
     @State private var newName = ""
-    @AppStorage("cursorIOS.workspacePanel.selection.v1") private var selection = ""
-    private var workspaceTitle: String { WorkspacePanel.displayName(selection) }
+    @AppStorage("cursorIOS.workspacePanel.selection.v1") private var selectionID = ""
+    private var workspaceTitle: String { WorkspacePanel.displayName(selectionID) }
     @AppStorage("core.appearance") private var appearance = "system"
     @AppStorage("core.showRemote") private var showRemote = true
     @AppStorage("core.showTiles") private var showTiles = true
@@ -112,13 +118,16 @@ struct CoreInbox: View {
         case "workspace": sheet = .workspace
         case "profile": sheet = .profile
         case "intro": sheet = .introduction
-        case "conversation", "agents", "review", "details", "side":
+        case "dark", "all-agents", "agents":
+            agents = InboxContent.previewAgents()
+            if state == "all-agents" { path = [.all] }
+        case "conversation", "review", "details", "side":
             let agent = PreviewAgent()
             agent.draft = "Review the changes to the SwiftUI layout and summarize the remaining work."
             agent.submit()
             agent.plan = "- [x] Inspect the layout\n- [ ] Check the changes"
             agents = [agent]
-            if state != "agents" { path = [.chat(agent.id)] }
+            path = [.chat(agent.id)]
         case "computer": demo = true; path = [.computer]
         case "trust": sheet = .trust
         default: break
@@ -128,66 +137,13 @@ struct CoreInbox: View {
 
     private var mainStack: some View {
         NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if showTiles {
-                    HStack(spacing: 12) {
-                        tile("All", .inbox, active.count, .all)
-                            .accessibilityIdentifier("inbox.statusTile.all")
-                        tile("Pinned", .pin, pinned.count, .pinned)
-                    }.accessibilityIdentifier("inbox.statusTiles")
-                    }
-                    Button { sheet = .workspace } label: {
-                        HStack(spacing: 12) {
-                            CoreIcon.folder.image(20)
-                            Text(workspaceTitle.isEmpty ? "Add Workspace" : workspaceTitle).lineLimit(1)
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
-                        }.padding(16).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
-                    }.accessibilityIdentifier("inbox.addWorkspace")
-                    if !active.isEmpty {
-                        VStack(spacing: 12) {
-                            HStack { section("Agents", .agent); Spacer(); Button("Show All") { path.append(.all) }.font(.subheadline) }
-                            ForEach(active.prefix(6)) { agent in row(agent) }
-                        }
-                    }
-                    if showRemote { remoteSection }
-                }.padding(.horizontal, 18).padding(.vertical, 12)
-            }
-            .background(Color("BgChrome"))
-            .navigationTitle(workspaces ? "Workspaces" : "Inbox")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { sheet = .profile } label: { CoreIcon.account.image(22) }
-                        .accessibilityLabel("Profile").accessibilityIdentifier("inbox.toolbar.profile")
-                }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    Menu {
-                        Button("New Agent", systemImage: "square.and.pencil") { createAgent() }
-                        Button("Workspaces", systemImage: "folder") { sheet = .workspace }
-                        Button("Archived", systemImage: "archivebox") { path.append(.archived) }
-                        Button("Customize", systemImage: "slider.horizontal.3") { sheet = .customize }
-                        Button("Remote Control", systemImage: "laptopcomputer") { sheet = .introduction }
-                        Button("Component Browser", systemImage: "square.grid.2x2") { sheet = .components }
-                    } label: { Image(systemName: "ellipsis") }.accessibilityIdentifier("inbox.toolbar.filter")
-                    Button { search = ""; sheet = .search } label: { CoreIcon.search.image(22) }
-                        .accessibilityLabel("Search").accessibilityIdentifier("inbox.toolbar.search")
-                }
-            }
-            .safeAreaInset(edge: .bottom) {
-                CoreComposer(agent: fresh, floating: true) {
-                    fresh.workspace = workspaceTitle
-                    fresh.submit()
-                    guard !fresh.turns.isEmpty else { return }
-                    let agent = fresh
-                    fresh = PreviewAgent()
-                    agents.insert(agent, at: 0)
-                    path.append(.chat(agent.id))
-                }.id(fresh.id)
-            }
+            inboxPage
             .navigationDestination(for: CoreRoute.self) { route in
                 switch route {
-                case .all: agentList(active, title: "All")
+                case .all: agentsPage(active, title: "All Agents")
+                case .status(let status): agentsPage(active.filter { $0.group == status }, title: status.title)
+                case .project(let name): agentsPage(active.filter { $0.workspace == name }, title: name)
+                case .workspace(let name): agentsPage(active.filter { $0.workspace == name || (name == "No Repo" && $0.workspace.isEmpty) }, title: name)
                 case .archived: agentList(agents.filter { archived.contains($0.id) }, title: "Archived")
                 case .pinned: agentList(active.filter { pinned.contains($0.id) }, title: "Pinned")
                 case .computer: computer
@@ -203,6 +159,9 @@ struct CoreInbox: View {
                 Button("Cancel", role: .cancel) {}
             }
             .sheet(item: $sheet) { selection in
+                if selection == .newProject || selection == .newWorkspace {
+                    InboxEditor(project: selection == .newProject, data: $workspaceData, selection: $selectionID)
+                } else {
                 NavigationStack {
                     sheetBody(selection)
                         .toolbar {
@@ -211,22 +170,9 @@ struct CoreInbox: View {
                             }
                         }
                 }
+                }
             }
         }.tint(Color.primary)
-    }
-
-    private func section(_ title: String, _ icon: CoreIcon) -> some View {
-        HStack { icon.image(); Text(title).font(.custom("CursorGothic-Bold", size: 17, relativeTo: .headline)) }
-    }
-
-    private func tile(_ title: String, _ icon: CoreIcon, _ count: Int, _ route: CoreRoute) -> some View {
-        NavigationLink(value: route) {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack { icon.image(20); Spacer(); Text(String(count)).monospacedDigit() }
-                Text(title).font(.custom("CursorGothic-Regular", size: 16, relativeTo: .subheadline))
-            }
-            .padding(16).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 18))
-        }.buttonStyle(.plain)
     }
 
     private func row(_ agent: PreviewAgent) -> some View {
@@ -264,55 +210,6 @@ struct CoreInbox: View {
                     pinned.remove(agent.id)
                     archived.insert(agent.id)
                 }
-            }
-        }
-    }
-
-    private var remoteSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Remote Control").font(.custom("CursorGothic-Bold", size: 17, relativeTo: .headline))
-                    .accessibilityIdentifier("inbox.remoteControlSectionHeader")
-                Spacer()
-                Menu {
-                    Toggle("Show preview computer", isOn: $demo)
-                    Button("Preview authorization") { sheet = .trust }
-                } label: { Image(systemName: "ellipsis").frame(width: 44, height: 40) }
-                .accessibilityLabel("Remote Control preview options")
-            }
-            if demo {
-                NavigationLink(value: CoreRoute.computer) {
-                    HStack(spacing: 12) {
-                        CoreIcon.laptop.image(22)
-                        Text("Preview Mac")
-                        Spacer()
-                        Text(offline ? "Offline" : "Demo").font(.caption).foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right").font(.caption)
-                    }.padding().background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
-                }.accessibilityIdentifier("inbox.remoteControl.computer.demo")
-            } else if !active.isEmpty {
-                Button { sheet = .introduction } label: {
-                    HStack(spacing: 12) {
-                        CoreIcon.laptop.image(22)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("No Computers Yet").font(.subheadline.weight(.semibold))
-                            Text("Pair with Your Computer").font(.footnote).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
-                    }.padding().background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
-                }.accessibilityIdentifier("inbox.remoteControl.noDevices")
-            } else {
-                VStack(spacing: 10) {
-                    CoreIcon.laptop.image(32)
-                    Text("No Computers Yet").font(.headline)
-                    Text("Control your computer’s agents from here").font(.subheadline).foregroundStyle(.secondary)
-                    Button("Pair with Your Computer") { sheet = .introduction }
-                        .buttonStyle(.bordered).padding(.top, 6)
-                }
-                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, active.isEmpty ? 24 : 14)
-                .background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 20))
-                .accessibilityIdentifier("inbox.remoteControl.noDevices")
             }
         }
     }
@@ -378,7 +275,8 @@ struct CoreInbox: View {
         case .profile:
             AccountPanel()
         case .workspace:
-            WorkspacePanel(selection: $selection)
+            WorkspacePanel(selection: $selectionID)
+        case .newProject, .newWorkspace: EmptyView()
         case .introduction:
             RemoteWelcome {
                 demo = true
@@ -389,7 +287,15 @@ struct CoreInbox: View {
             ComponentBrowser()
         case .customize:
             Form {
-                Section("Grouping") { Toggle("Pinned first", isOn: $pinFirst) }
+                Section("Show") {
+                    Picker("Status", selection: $groupFilter) {
+                        Text("All Agents").tag(AgentGroup?.none)
+                        ForEach(AgentGroup.allCases, id: \.self) { status in
+                            Text(status.title).tag(Optional(status))
+                        }
+                    }
+                    Toggle("Pinned first", isOn: $pinFirst)
+                }
                 Section("Show") {
                     Toggle("Workspaces title", isOn: $workspaces)
                     Toggle("Status tiles", isOn: $showTiles)
@@ -563,6 +469,10 @@ private struct CoreComposer: View {
     @ObservedObject var agent: PreviewAgent
     @ObservedObject var files: LocalFiles
     let floating: Bool
+    var showWaveform = false
+    @FocusState private var focused: Bool
+    @State private var editing = false
+    @State private var callNotice = false
     let submit: () -> Void
     @State private var context = false
     @State private var voice = false
@@ -570,10 +480,11 @@ private struct CoreComposer: View {
     @State private var camera = false
     @State private var markup: LocalAttachment?
 
-    init(agent: PreviewAgent, floating: Bool, submit: @escaping () -> Void) {
+    init(agent: PreviewAgent, floating: Bool, showWaveform: Bool = false, submit: @escaping () -> Void) {
         self.agent = agent
         self.files = agent.files
         self.floating = floating
+        self.showWaveform = showWaveform
         self.submit = submit
     }
 
@@ -581,7 +492,64 @@ private struct CoreComposer: View {
         !agent.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !files.items.isEmpty
     }
 
+    private var compact: Bool {
+        floating && !editing && files.items.isEmpty && agent.draft.isEmpty
+    }
+
     var body: some View {
+        Group {
+            if compact { restingBar } else { editor }
+        }
+        .onChange(of: focused) { _, value in
+            if !value && agent.draft.isEmpty { editing = false }
+        }
+        .alert("Computer Unavailable", isPresented: $callNotice) { Button("OK") {} }
+        .quickLookPreview($files.previewURL)
+        .sheet(isPresented: $context) { contextPicker }
+        .sheet(isPresented: $voice) { VoicePanel(draft: $agent.draft) }
+        .sheet(isPresented: $commands) { CommandPicker(draft: $agent.draft) }
+        .modifier(ComposerMarkup(files: files, markup: $markup))
+        .onAppear {
+            #if targetEnvironment(simulator) && DEBUG
+            switch ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] {
+            case "voice": voice = true
+            case "context": context = true
+            case "commands": commands = true
+            case "model", "runtime", "usage", "expanded": editing = true
+            default: break
+            }
+            #endif
+        }
+    }
+
+    private var restingBar: some View {
+        HStack(spacing: 8) {
+            Button { context = true } label: {
+                CoreIcon.add.image(15).frame(width: 36, height: 36).background(.primary.opacity(0.085), in: Circle())
+            }.accessibilityLabel("Add context").accessibilityIdentifier("composer.addContextButton")
+            Button {
+                editing = true
+                DispatchQueue.main.async { focused = true }
+            } label: {
+                Text("Plan, ask, build...").font(InboxStyle.face(14)).foregroundStyle(.primary.opacity(0.36))
+                    .lineLimit(1).frame(maxWidth: .infinity, minHeight: 36, alignment: .leading).contentShape(Rectangle())
+            }.accessibilityIdentifier("composer.restingTapTarget")
+            Button { voice = true } label: {
+                Image(systemName: "mic.fill").font(.system(size: 18, weight: .medium)).frame(width: 36, height: 36)
+                    .background(.primary.opacity(0.085), in: Circle())
+            }.accessibilityLabel("Dictate").accessibilityIdentifier("composer.recordButton")
+            if showWaveform {
+                Button { callNotice = true } label: {
+                    CoreIcon.waveform.image(16).foregroundStyle(Color("BgChrome"))
+                        .frame(width: 36, height: 36).background(Color("TextPrimary"), in: Circle())
+                }.accessibilityLabel("Voice call").accessibilityIdentifier("composer.voiceCallButton")
+            }
+        }
+        .buttonStyle(.plain).foregroundStyle(Color("TextSecondary"))
+        .padding(10).glassEffect(.regular, in: Capsule()).padding(.horizontal, 12)
+    }
+
+    private var editor: some View {
         VStack(alignment: .leading, spacing: 10) {
             if !files.items.isEmpty { attachments }
             if agent.draft.hasSuffix("/") || agent.draft.hasSuffix("@") {
@@ -595,6 +563,7 @@ private struct CoreComposer: View {
                         .foregroundStyle(.secondary).padding(.top, 3).allowsHitTesting(false)
                 }
                 PasteAwareTextView(text: $agent.draft, files: files)
+                    .focused($focused)
                     .frame(minHeight: 42, maxHeight: 128).fixedSize(horizontal: false, vertical: true)
             }.padding(.horizontal, 6)
             HStack(spacing: 8) {
@@ -605,7 +574,6 @@ private struct CoreComposer: View {
                     Image(systemName: "command").frame(width: 32, height: 38)
                 }.accessibilityLabel("Skills & Commands")
                 Spacer()
-                Text("Local preview").font(.caption2).foregroundStyle(.secondary)
                 Button { voice = true } label: { Image(systemName: "mic").frame(width: 32, height: 38) }
                     .accessibilityIdentifier("composer.recordButton")
                 Button(action: submit) {
@@ -621,8 +589,9 @@ private struct CoreComposer: View {
         .overlay { RoundedRectangle(cornerRadius: 26).stroke(.quaternary, lineWidth: 0.5) }
         .shadow(color: .black.opacity(0.07), radius: 12, y: 3)
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .quickLookPreview($files.previewURL)
-        .sheet(isPresented: $context) {
+    }
+
+    private var contextPicker: some View {
             NavigationStack {
                 List(Projection.actions, id: \.index) { action in
                     if action.key == "mcpServer" {
@@ -660,31 +629,6 @@ private struct CoreComposer: View {
             }
             .modifier(AttachmentPickerAdapter(files: files)).presentationBackground(Color("BgChrome")).presentationDetents([.medium, .large])
         }
-        .onAppear {
-            #if targetEnvironment(simulator) && DEBUG
-            switch ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] {
-            case "voice": voice = true
-            case "context": context = true
-            case "commands": commands = true
-            default: break
-            }
-            #endif
-        }
-        .sheet(item: $markup) { item in
-            if let source = UIImage(contentsOfFile: item.url.path) {
-                MarkupView(source: source) { png in
-                    if let replacement = try? LocalAttachment(png: png) {
-                        files.append(replacement)
-                        files.remove(item)
-                    }
-                }
-            } else {
-                ContentUnavailableView("Unable to open image", systemImage: "photo")
-            }
-        }
-        .sheet(isPresented: $voice) { VoicePanel(draft: $agent.draft) }
-        .sheet(isPresented: $commands) { CommandPicker(draft: $agent.draft) }
-    }
 
     private var attachments: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -711,6 +655,350 @@ private struct CoreComposer: View {
                     }
                 }
             }
+        }
+    }
+}
+
+@MainActor
+private struct ComposerMarkup: ViewModifier {
+    @ObservedObject var files: LocalFiles
+    @Binding var markup: LocalAttachment?
+    func body(content: Content) -> some View {
+        content
+        .sheet(item: $markup) { item in
+            if let source = UIImage(contentsOfFile: item.url.path) {
+                MarkupView(source: source) { png in
+                    if let replacement = try? LocalAttachment(png: png) {
+                        files.append(replacement)
+                        files.remove(item)
+                    }
+                }
+            } else {
+                ContentUnavailableView("Unable to open image", systemImage: "photo")
+            }
+        }
+    }
+}
+
+// 39475 · InboxView.workspaceList / InboxStatusTileGrid / AgentSection.
+// Measurements use points at the 402 × 874 reference size, excluding the system status bar.
+private enum AgentGroup: String, CaseIterable, Hashable {
+    case attention, working, review, read
+    var title: String {
+        switch self {
+        case .attention: "Needs Attention"
+        case .working: "Working"
+        case .review: "In Review"
+        case .read: "Read"
+        }
+    }
+    var section: String { self == .review ? "Open PR" : title }
+}
+
+private enum InboxStyle {
+    static func face(_ size: CGFloat) -> Font {
+        .custom("CursorGothic-Bold", size: size, relativeTo: .body)
+    }
+}
+
+private struct InboxContent: Decodable {
+    let project: String
+    let open: [String]
+    let read: [String]
+    static let bundled: Self? = {
+        guard let url = Bundle.main.url(forResource: "InboxContent", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(Self.self, from: data)
+    }()
+    @MainActor func agents() -> [PreviewAgent] {
+        [(AgentGroup.review, open), (.read, read)].flatMap { group, names in
+            names.map { name in
+                let item = PreviewAgent()
+                item.name = name
+                item.workspace = project
+                item.group = group
+                return item
+            }
+        }
+    }
+    @MainActor static func initialAgents() -> [PreviewAgent] { bundled?.agents() ?? [] }
+    #if targetEnvironment(simulator) && DEBUG
+    @MainActor static func previewAgents() -> [PreviewAgent] {
+        // Neutral simulator fixtures only. Do not send account-specific text to CI.
+        Self(project: "Cursor", open: ["Workspace firmware update"], read: ["Review workspace files", "Cloud computer support"]).agents()
+    }
+    #endif
+}
+
+@MainActor
+private extension CoreInbox {
+    var homeProjects: [String] {
+        var result = directory.projects
+        var fixture = InboxContent.bundled?.project
+        #if targetEnvironment(simulator) && DEBUG
+        if let name = ProcessInfo.processInfo.environment["RECOVER_CAPTURE"], ["dark","agents","all-agents"].contains(name) {
+            fixture = "Cursor"
+        }
+        #endif
+        if let fixture, !result.contains(fixture) { result.insert(fixture, at: 0) }
+        return result
+    }
+
+    func chromeButton<V: View>(_ label: String, _ id: String, action: @escaping () -> Void,
+                               @ViewBuilder icon: () -> V) -> some View {
+        Button(action: action) {
+            icon().frame(width: 44, height: 44).contentShape(Circle())
+        }.buttonStyle(.plain).foregroundStyle(Color("TextPrimary"))
+            .glassEffect(.regular.interactive(), in: Circle())
+            .accessibilityLabel(label).accessibilityIdentifier(id)
+    }
+
+    func header(_ title: String, home: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 24) {
+            HStack(spacing: 12) {
+                if home {
+                    chromeButton("Profile", "inbox.toolbar.profile", action: { sheet = .profile }) {
+                        if let url = Bundle.main.url(forResource: "ProfilePhoto", withExtension: "png"),
+                           let image = UIImage(contentsOfFile: url.path) {
+                            Image(uiImage: image).resizable().scaledToFill().frame(width: 36, height: 36).clipShape(Circle())
+                        } else { CoreIcon.account.image(22) }
+                    }
+                    .contextMenu {
+                        Button("Archived", systemImage: "archivebox") { path.append(.archived) }
+                        Button("Pinned", systemImage: "pin") { path.append(.pinned) }
+                    }
+                } else {
+                    chromeButton("Back", "agents.back", action: { if !path.isEmpty { path.removeLast() } }) {
+                        Image(systemName: "chevron.left").font(.system(size: 21, weight: .heavy))
+                    }
+                }
+                Spacer()
+                chromeButton("Search", "inbox.toolbar.search", action: { search = ""; sheet = .search }) {
+                    CoreIcon.search.image(22)
+                }
+                if home {
+                    chromeButton("Add Workspace", "inbox.toolbar.addRepo", action: { sheet = .newWorkspace }) {
+                        CoreIcon.folderPlus.image(22)
+                    }
+                } else {
+                    chromeButton("Filter", "inbox.toolbar.filter", action: { sheet = .customize }) {
+                        CoreIcon.listFilter.image(22)
+                    }
+                }
+            }
+            Text(title).font(InboxStyle.face(19)).lineLimit(1).frame(minHeight: 26)
+                .foregroundStyle(Color("TextPrimary")).padding(.horizontal, 4)
+                .accessibilityAddTraits(.isHeader)
+        }.padding(.horizontal, 16)
+    }
+
+    func floatingInput(home: Bool, target: String = "") -> some View {
+        CoreComposer(agent: fresh, floating: true, showWaveform: home) {
+            fresh.workspace = target.isEmpty ? workspaceTitle : target
+            fresh.submit()
+            guard !fresh.turns.isEmpty else { return }
+            let agent = fresh
+            fresh = PreviewAgent()
+            agents.insert(agent, at: 0)
+            path.append(.chat(agent.id))
+        }.id(fresh.id)
+    }
+
+    var inboxPage: some View {
+        VStack(spacing: 0) {
+            header("Inbox", home: true)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if showTiles {
+                        statusGrid.padding(.horizontal, 16).padding(.bottom, 32)
+                    }
+                    directorySections.padding(.horizontal, 20)
+                }.padding(.top, 27).padding(.bottom, 20)
+            }.scrollIndicators(.hidden)
+        }
+        .background(Color("BgChrome").ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .bottom, spacing: 0) { floatingInput(home: true) }
+    }
+
+    var statusGrid: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                statusTile(nil, icon: .agentsSwarm, color: "IconBrand")
+                statusTile(.attention, icon: .bellDot, color: "IconYellow")
+            }
+            HStack(spacing: 12) {
+                statusTile(.working, icon: .clock, color: "BgAccent")
+                statusTile(.review, icon: .review, color: "IconMagenta")
+            }
+        }.accessibilityElement(children: .contain).accessibilityIdentifier("inbox.statusTiles")
+    }
+
+    func statusTile(_ group: AgentGroup?, icon: CoreIcon, color: String) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        return NavigationLink(value: group.map(CoreRoute.status) ?? .all) {
+            VStack(alignment: .leading, spacing: 9) {
+                if group == .working {
+                    ZStack {
+                        ForEach(0..<5, id: \.self) { index in
+                            Circle().fill(Color("BgAccent").opacity(index == 0 ? 1 : 0.33))
+                                .frame(width: 5, height: 5)
+                                .offset(x: CGFloat([0, 7, 0, -7, 0][index]), y: CGFloat([0, 0, 7, 0, -7][index]))
+                        }
+                    }.frame(width: 20, height: 20)
+                } else {
+                    icon.image(18).foregroundStyle(Color(color)).frame(width: 18, height: 20)
+                }
+                HStack(spacing: 6) {
+                    Text(group?.title ?? "All Agents").foregroundStyle(Color("TextPrimary"))
+                    if let group {
+                        Text(String(active.filter { $0.group == group }.count)).foregroundStyle(Color("TextQuaternary"))
+                    }
+                }.font(InboxStyle.face(13)).frame(minHeight: 18)
+            }
+            .padding(.horizontal, 13).padding(.bottom, 12).padding(.top, 12)
+            .frame(maxWidth: .infinity, minHeight: 108, alignment: .bottomLeading)
+            .background(Color("BgElevated"), in: shape)
+            .overlay { shape.strokeBorder(Color("BorderTertiary"), lineWidth: 0.5) }
+            .contentShape(shape)
+        }.buttonStyle(.plain)
+            .accessibilityIdentifier("inbox.statusTile." + (group?.rawValue ?? "all"))
+    }
+
+    func heading(_ text: String, icon: CoreIcon? = nil, action: @escaping () -> Void = {}) -> some View {
+        HStack(spacing: 8) {
+            Text(text).font(InboxStyle.face(12)).foregroundStyle(Color("TextTertiary"))
+            Spacer()
+            if let icon {
+                Button(action: action) {
+                    icon.image(12).foregroundStyle(Color("IconTertiary")).frame(width: 28, height: 20)
+                }.buttonStyle(.plain).accessibilityLabel(text == "Projects" ? "New Project" : "Refresh computers")
+            }
+        }.frame(minHeight: 20)
+    }
+
+    func directoryLabel(_ text: String, icon: CoreIcon, link: Bool, divider: Bool = true) -> some View {
+        HStack(spacing: 12) {
+            icon.image(18).frame(width: 18).foregroundStyle(Color(link ? "IconSecondary" : "IconTertiary"))
+            Text(text).font(InboxStyle.face(13)).lineLimit(1).foregroundStyle(Color(link ? "TextPrimary" : "TextSecondary"))
+            Spacer(minLength: 6)
+            if link { CoreIcon.chevronRight.image(15).foregroundStyle(Color("IconTertiary")).frame(width: 16) }
+        }.frame(minHeight: 52).contentShape(Rectangle()).overlay(alignment: .bottom) {
+            if divider { Rectangle().fill(Color("BorderTertiary")).frame(height: 0.5).padding(.leading, 34) }
+        }
+    }
+
+    var directorySections: some View {
+        VStack(spacing: 0) {
+            heading("Projects", icon: .folderPlus) { sheet = .newProject }
+                .accessibilityIdentifier("inbox.section.projects.header").padding(.bottom, 4)
+            ForEach(homeProjects, id: \.self) { name in
+                NavigationLink(value: CoreRoute.project(name)) { directoryLabel(name, icon: .agent, link: true) }
+            }
+            Button { sheet = .newProject } label: { directoryLabel("New Project", icon: .add, link: false) }
+                .accessibilityIdentifier("inbox.newProject")
+            heading("Workspaces").padding(.top, 26)
+            VStack(spacing: 0) {
+                ForEach(directory.names, id: \.self) { name in
+                    NavigationLink(value: CoreRoute.workspace(name)) { directoryLabel(name, icon: .home, link: true) }
+                        .contextMenu { Button("Workspaces") { sheet = .workspace } }
+                }
+                Button { sheet = .newWorkspace } label: {
+                    directoryLabel("Add Workspace", icon: .folderPlus, link: false, divider: false)
+                }.accessibilityIdentifier("inbox.addWorkspace")
+            }.padding(.top, -3)
+            if showRemote {
+                heading("Remote Control", icon: .refresh) {
+                    guard !refreshing else { return }
+                    refreshing = true
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        refreshing = false
+                    }
+                }.padding(.top, 25).accessibilityIdentifier("inbox.remoteControlSectionHeader")
+                if refreshing {
+                    ProgressView().frame(height: 52).accessibilityIdentifier("inbox.remoteControl.loading")
+                } else if demo {
+                    NavigationLink(value: CoreRoute.computer) {
+                        directoryLabel("Preview Mac", icon: .deviceDesktop, link: true)
+                    }
+                } else {
+                    Button { sheet = .introduction } label: {
+                        directoryLabel("No Computers Yet", icon: .deviceDesktop, link: true)
+                    }.accessibilityIdentifier("inbox.remoteControl.noDevices")
+                }
+            }
+        }.buttonStyle(.plain)
+    }
+
+    func agentsPage(_ items: [PreviewAgent], title: String) -> some View {
+        let groups = AgentGroup.allCases.filter { group in
+            (groupFilter == nil || groupFilter == group) && items.contains { $0.group == group }
+        }
+        return VStack(spacing: 0) {
+            header(title, home: false)
+            ScrollView {
+                VStack(spacing: 32) {
+                    ForEach(groups, id: \.self) { group in
+                        VStack(spacing: 1) {
+                            Button {
+                                if !folded.insert(group).inserted { folded.remove(group) }
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Text(group.section).font(InboxStyle.face(12))
+                                    CoreIcon.chevronDown.image(10).rotationEffect(.degrees(folded.contains(group) ? -90 : 0))
+                                    Spacer()
+                                }.frame(minHeight: 20).foregroundStyle(Color("TextTertiary")).contentShape(Rectangle())
+                            }
+                            if !folded.contains(group) {
+                                ForEach(items.filter { $0.group == group }) { agent in
+                                    agentCell(agent)
+                                }
+                            }
+                        }
+                    }
+                    if groups.isEmpty {
+                        Text(groupFilter == nil ? "No Agents" : "No Matching Agents")
+                            .font(InboxStyle.face(13)).foregroundStyle(Color("TextTertiary"))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }.buttonStyle(.plain).padding(.horizontal, 20).padding(.top, 24)
+            }.scrollIndicators(.hidden)
+        }.background(Color("BgChrome").ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                floatingInput(home: false, target: (directory.names + homeProjects).contains(title) ? title : "")
+            }
+    }
+
+    func agentCell(_ agent: PreviewAgent) -> some View {
+        Button { path.append(.chat(agent.id)) } label: {
+            HStack(alignment: .top, spacing: 10) {
+                Circle().fill(Color("BorderTertiary")).frame(width: 9, height: 9).frame(width: 22, height: 18)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(agent.title).font(InboxStyle.face(13)).foregroundStyle(Color("TextPrimary")).lineLimit(1)
+                        .frame(minHeight: 18)
+                    if agent.group == .review {
+                        HStack(spacing: 6) {
+                            CoreIcon.gitPullRequest.image(12).foregroundStyle(Color("IconGreen"))
+                            Text("Open").font(InboxStyle.face(12)).foregroundStyle(Color("TextTertiary"))
+                        }.frame(minHeight: 16)
+                    } else {
+                        Text("No Changes").font(InboxStyle.face(12)).foregroundStyle(Color("TextQuaternary"))
+                            .frame(minHeight: 16)
+                    }
+                }
+                Spacer(minLength: 0)
+            }.frame(minHeight: 69).contentShape(Rectangle())
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(Color("BorderTertiary")).frame(height: 0.5).padding(.leading, 32)
+                }
+        }.contextMenu {
+            Button("Rename Agent", systemImage: "pencil") { newName = agent.title; editing = agent }
+            Button(pinned.contains(agent.id) ? "Unpin" : "Pin", systemImage: "pin") {
+                if !pinned.insert(agent.id).inserted { pinned.remove(agent.id) }
+            }
+            Button("Archive", systemImage: "archivebox") { pinned.remove(agent.id); archived.insert(agent.id) }
         }
     }
 }
