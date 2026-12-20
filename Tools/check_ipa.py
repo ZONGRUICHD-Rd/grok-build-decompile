@@ -16,7 +16,7 @@ with zipfile.ZipFile(archive) as z:
         return z.read(prefix+name)
     info=plistlib.loads(read('Info.plist'))
     assert info['CFBundleIdentifier']=='dev.zongruichd.Recovered'
-    assert info['MinimumOSVersion']=='26.0' and set(info['UIDeviceFamily'])=={1,2}
+    assert info['MinimumOSVersion']=='26.0' and set(info['UIDeviceFamily'])=={1}
     for key in ['NSCameraUsageDescription','NSMicrophoneUsageDescription','NSSpeechRecognitionUsageDescription']:
         assert info.get(key),key
     binary=read(info['CFBundleExecutable'])

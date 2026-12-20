@@ -1128,6 +1128,10 @@ private extension CoreInbox {
                 }.padding(.top, 25).accessibilityIdentifier("inbox.remoteControlSectionHeader")
                 if refreshing {
                     ProgressView().frame(height: 52).accessibilityIdentifier("inbox.remoteControl.loading")
+                } else if remote.isAuthenticated, let connector = remote.connectors.first {
+                    NavigationLink(value: CoreRoute.computer) {
+                        directoryLabel(connector.name, icon: .deviceDesktop, link: true)
+                    }
                 } else if demo {
                     NavigationLink(value: CoreRoute.computer) {
                         directoryLabel("Preview Mac", icon: .deviceDesktop, link: true)
