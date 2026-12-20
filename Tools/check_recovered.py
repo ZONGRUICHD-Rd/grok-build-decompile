@@ -51,7 +51,7 @@ for s in samples:
     assert rows[s['view']]['getter']==s['address']
 p = Parser(Language(tree_sitter_swift.language()))
 swift = list(src.rglob('*.swift'))
-assert len(swift)==len(rows)+14
+assert len(swift)==len(rows)+12
 core=(src/'CoreInbox.swift').read_text(encoding='utf8')
 evidence=json.loads((out/'core-ui.json').read_bytes())
 assert evidence['sha256']==report['sha256']
@@ -125,13 +125,8 @@ for token in ['All Agents','Needs Attention','Working','In Review','Open PR','No
     assert token in core,token
 assert 'tile("Pinned"' not in core and 'tile("All"' not in core
 print('Inbox and All Agents: original view graph, palette and toolbar glyphs verified')
-api_settings=src/'APISettings.swift' 
-assert api_settings.exists()
-api_code=api_settings.read_text(encoding='utf8')
-assert all(token in api_code for token in ['APIConfiguration', 'SecItemCopyMatching', 'APISettingsView', 'profile.apiSettings'])
-runtime_code=(src/'ComposerRuntime.swift').read_text(encoding='utf8')
-assert all(token in runtime_code for token in ['ComposerRuntime', 'slashCommands', 'mentionQuery', 'composer.sendButton'])
-assert 'URLSession' not in runtime_code and 'URLRequest' not in runtime_code
+assert not (src/'APISettings.swift').exists()
+assert not (src/'ComposerRuntime.swift').exists()
 for name,digest in json.loads((root/'Tools/pierre-hashes.json').read_bytes()).items():
     assert hashlib.sha256((src/(name+'.bin')).read_bytes()).hexdigest()==digest
 assert 'PierreHost()' in (src/'Bodies/_PierreDiffBridge.swift').read_text(encoding='utf8')
