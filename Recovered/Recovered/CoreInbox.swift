@@ -89,6 +89,16 @@ struct CoreInbox: View {
         }
         .preferredColorScheme(appearance == "system" ? nil : (appearance == "dark" ? .dark : .light))
         .onAppear { captureState() }
+        #if targetEnvironment(simulator) && DEBUG
+        .task {
+            guard let state = ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] else { return }
+            do {
+                try await Task.sleep(for: .seconds(2))
+                let flag = URL.documentsDirectory.appendingPathComponent("preview-ready")
+                try Data(state.utf8).write(to: flag, options: .atomic)
+            } catch {}
+        }
+        #endif
     }
 
     private func captureState() {
@@ -119,7 +129,7 @@ struct CoreInbox: View {
     private var mainStack: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 16) {
                     if showTiles {
                     HStack(spacing: 12) {
                         tile("All", .inbox, active.count, .all)
@@ -280,6 +290,18 @@ struct CoreInbox: View {
                         Image(systemName: "chevron.right").font(.caption)
                     }.padding().background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
                 }.accessibilityIdentifier("inbox.remoteControl.computer.demo")
+            } else if !active.isEmpty {
+                Button { sheet = .introduction } label: {
+                    HStack(spacing: 12) {
+                        CoreIcon.laptop.image(22)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("No Computers Yet").font(.subheadline.weight(.semibold))
+                            Text("Pair with Your Computer").font(.footnote).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                    }.padding().background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
+                }.accessibilityIdentifier("inbox.remoteControl.noDevices")
             } else {
                 VStack(spacing: 10) {
                     CoreIcon.laptop.image(32)
@@ -288,7 +310,7 @@ struct CoreInbox: View {
                     Button("Pair with Your Computer") { sheet = .introduction }
                         .buttonStyle(.bordered).padding(.top, 6)
                 }
-                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 28)
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, active.isEmpty ? 24 : 14)
                 .background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 20))
                 .accessibilityIdentifier("inbox.remoteControl.noDevices")
             }
@@ -346,7 +368,11 @@ struct CoreInbox: View {
         case .search:
             let matches = active.filter { search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.workspace.localizedCaseInsensitiveContains(search) || $0.turns.contains { $0.text.localizedCaseInsensitiveContains(search) } }
             List { ForEach(matches) { agent in row(agent) } }
-                .overlay { if matches.isEmpty { ContentUnavailableView.search(text: search) } }
+                .overlay {
+                    if matches.isEmpty && search.isEmpty {
+                        ContentUnavailableView("No Agents", systemImage: "tray")
+                    } else if matches.isEmpty { ContentUnavailableView.search(text: search) }
+                }
                 .searchable(text: $search, prompt: "Agents...")
                 .navigationTitle("Search").accessibilityIdentifier("search.sheet")
         case .profile:
@@ -600,10 +626,16 @@ private struct CoreComposer: View {
             NavigationStack {
                 List(Projection.actions, id: \.index) { action in
                     if action.key == "mcpServer" {
-                        NavigationLink("MCP Servers") {
+                        NavigationLink {
                             ContentUnavailableView("No MCP Servers", systemImage: "server.rack",
                                 description: Text("Connect a computer to view its available tools."))
                                 .navigationTitle("MCP Servers")
+                        } label: {
+                            HStack(spacing: 14) {
+                                Text(verbatim: action.glyph).font(.custom("CursorIcons16-Regular", size: 20))
+                                    .accessibilityHidden(true)
+                                Text("MCP Servers")
+                            }
                         }
                     } else {
                     Button {
@@ -626,7 +658,7 @@ private struct CoreComposer: View {
                     if let image { files.paste([image]); context = false }
                 }.ignoresSafeArea()
             }
-            .modifier(AttachmentPickerAdapter(files: files)).presentationDetents([.medium, .large])
+            .modifier(AttachmentPickerAdapter(files: files)).presentationBackground(Color("BgChrome")).presentationDetents([.medium, .large])
         }
         .onAppear {
             #if targetEnvironment(simulator) && DEBUG

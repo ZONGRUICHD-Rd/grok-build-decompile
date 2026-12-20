@@ -387,7 +387,7 @@ private struct CCPRuntimeSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .presentationBackground(.regularMaterial)
         .accessibilityIdentifier("workerPicker.sheet")
@@ -466,7 +466,7 @@ private struct CCPUsageSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .presentationBackground(.regularMaterial)
         .accessibilityIdentifier("planUsage.sheet")

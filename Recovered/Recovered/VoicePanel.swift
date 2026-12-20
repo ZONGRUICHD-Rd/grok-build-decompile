@@ -54,7 +54,7 @@ struct VoicePanel: View {
             }
         }
         .presentationBackground(Color("BgChrome"))
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .accessibilityIdentifier("voicePanel.sheet")
         .onDisappear {

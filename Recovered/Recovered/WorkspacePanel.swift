@@ -366,16 +366,7 @@ struct WorkspacePanel: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) {
-                    addWorkspaceButton
-                    sourceControlLink(title: "Connect Source Control")
-                }
-                VStack(spacing: 10) {
-                    addWorkspaceButton
-                    sourceControlLink(title: "Connect Source Control")
-                }
-            }
+            addWorkspaceButton
         }
         .padding(22)
         .frame(maxWidth: .infinity)
