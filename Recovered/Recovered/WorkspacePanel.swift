@@ -163,6 +163,12 @@ struct WorkspacePanel: View {
     @State private var showFilter = false
     @State private var pendingRemoval: WPFRemovalRequest?
 
+    static func displayName(_ id: String) -> String {
+        guard let stored = UserDefaults.standard.string(forKey: "cursorIOS.workspacePanel.workspaces.v1"),
+              let values = try? JSONDecoder().decode([WPFWorkspace].self, from: Data(stored.utf8)) else { return "" }
+        return values.first { $0.id.uuidString == id }?.name ?? ""
+    }
+
     init(selection: Binding<String>) {
         self._selection = selection
     }

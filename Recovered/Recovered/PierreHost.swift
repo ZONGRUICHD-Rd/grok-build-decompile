@@ -3,6 +3,7 @@ import WebKit
 
 // Native transport only. All DOM, diff layout, colors and tokenization come from the IPA.
 struct PierreHost: UIViewRepresentable {
+    var patch: String? = nil
     @Environment(\.colorScheme) private var theme
 
     func makeCoordinator() -> Bridge { Bridge() }
@@ -15,6 +16,7 @@ struct PierreHost: UIViewRepresentable {
         let browser = WKWebView(frame: .zero, configuration: config)
         browser.navigationDelegate = context.coordinator
         context.coordinator.browser = browser
+        context.coordinator.patchText = patch
         context.coordinator.theme = theme
         browser.load(URLRequest(url: URL(string: "pierre://app/pierre-shell.html")!))
         return browser
@@ -37,6 +39,7 @@ struct PierreHost: UIViewRepresentable {
         weak var browser: WKWebView?
         var theme: ColorScheme = .light
         var ready = false
+        var patchText: String?
 
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
@@ -73,7 +76,7 @@ struct PierreHost: UIViewRepresentable {
         func configure() {
             guard ready, let browser else { return }
             let document = URL.documentsDirectory.appending(path: "preview.patch")
-            let patch = (try? String(contentsOf: document, encoding: .utf8)) ??
+            let patch = patchText ?? (try? String(contentsOf: document, encoding: .utf8)) ??
                 "@@ -1,3 +1,3 @@\n struct ContentView {\n-    let count = 1\n+    let count = 2\n }"
             let lines = patch.components(separatedBy: "\n")
             guard let start = lines.firstIndex(where: { $0.hasPrefix("@@ ") }),

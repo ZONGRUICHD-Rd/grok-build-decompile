@@ -53,7 +53,7 @@ struct ComposerControls: View {
             } label: {
                 CCPPillLabel(title: displayedMode)
             }
-            .buttonStyle(CCPPillButtonStyle())
+            .buttonStyle(.plain)
             .accessibilityLabel("Mode, \(displayedMode)")
             .accessibilityHint("Choose how the agent responds")
             .accessibilityIdentifier("composer.modePill")
@@ -150,7 +150,7 @@ private enum CCPMode: String, CaseIterable, Identifiable {
     }
 }
 
-private enum CCPRuntimeGroup {
+private enum CCPRuntimeGroup: Equatable {
     case device
     case operatingSystem
 }

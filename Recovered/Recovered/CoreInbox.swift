@@ -53,7 +53,8 @@ struct CoreInbox: View {
     @State private var archived: Set<UUID> = []
     @State private var editing: PreviewAgent?
     @State private var newName = ""
-    @State private var selection = ""
+    @AppStorage("cursorIOS.workspacePanel.selection.v1") private var selection = ""
+    private var workspaceTitle: String { WorkspacePanel.displayName(selection) }
     @AppStorage("core.appearance") private var appearance = "system"
     @AppStorage("core.showRemote") private var showRemote = true
     @AppStorage("core.showTiles") private var showTiles = true
@@ -124,7 +125,7 @@ struct CoreInbox: View {
                     Button { sheet = .workspace } label: {
                         HStack(spacing: 12) {
                             CoreIcon.folder.image(20)
-                            Text(selection.isEmpty ? "Add Workspace" : selection).lineLimit(1)
+                            Text(workspaceTitle.isEmpty ? "Add Workspace" : workspaceTitle).lineLimit(1)
                             Spacer()
                             Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
                         }.padding(16).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 16))
@@ -160,7 +161,7 @@ struct CoreInbox: View {
             }
             .safeAreaInset(edge: .bottom) {
                 CoreComposer(agent: fresh, floating: true) {
-                    fresh.workspace = selection
+                    fresh.workspace = workspaceTitle
                     fresh.submit()
                     guard !fresh.turns.isEmpty else { return }
                     let agent = fresh
@@ -304,7 +305,7 @@ struct CoreInbox: View {
 
     private func createAgent() {
         let agent = PreviewAgent()
-        agent.workspace = selection
+        agent.workspace = workspaceTitle
         agents.insert(agent, at: 0)
         path.append(.chat(agent.id))
     }
@@ -335,8 +336,8 @@ struct CoreInbox: View {
         }
     }
 
-    @ViewBuilder private func sheetBody(_ selection: CoreSheet) -> some View {
-        switch selection {
+    @ViewBuilder private func sheetBody(_ choice: CoreSheet) -> some View {
+        switch choice {
         case .search:
             let matches = active.filter { search.isEmpty || $0.title.localizedCaseInsensitiveContains(search) || $0.workspace.localizedCaseInsensitiveContains(search) || $0.turns.contains { $0.text.localizedCaseInsensitiveContains(search) } }
             List { ForEach(matches) { agent in row(agent) } }
@@ -384,6 +385,7 @@ struct CoreInbox: View {
 private struct CoreConversation: View {
     @ObservedObject var agent: PreviewAgent
     @State private var preview: URL?
+    @State private var review = false
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -423,9 +425,13 @@ private struct CoreConversation: View {
             CoreComposer(agent: agent, floating: false) { agent.submit() }
         }
         .quickLookPreview($preview)
+        .sheet(isPresented: $review) {
+            ReviewPanel(attachments: agent.turns.flatMap { $0.attachments })
+                .presentationDragIndicator(.visible)
+        }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                NavigationLink { ReviewPanel(attachments: agent.turns.flatMap { $0.attachments }) } label: {
+                Button { review = true } label: {
                     Image(systemName: "doc.text.magnifyingglass")
                 }.accessibilityLabel("Review changes")
                 NavigationLink {

@@ -328,12 +328,13 @@ private enum ReviewPanelDocument: Sendable {
     }
 
     private static func decodeText(_ data: Data) -> String? {
-        if data.prefix(2).elementsEqual([0xFF, 0xFE]),
-           let value = String(data: data.dropFirst(2), encoding: .utf16LittleEndian) {
+        let prefix = Array(data.prefix(2))
+        if prefix == [0xFF, 0xFE],
+           let value = String(data: Data(data.dropFirst(2)), encoding: .utf16LittleEndian) {
             return value
         }
-        if data.prefix(2).elementsEqual([0xFE, 0xFF]),
-           let value = String(data: data.dropFirst(2), encoding: .utf16BigEndian) {
+        if prefix == [0xFE, 0xFF],
+           let value = String(data: Data(data.dropFirst(2)), encoding: .utf16BigEndian) {
             return value
         }
         if data.contains(where: { $0 == 0 }) {
@@ -441,7 +442,7 @@ private struct ReviewPanelSearchMatch: Identifiable {
     var marker: String {
         switch kind {
         case .addition: return "+"
-        case .deletion: return "−"
+        case .deletion: return "-"
         case .hunk: return "@"
         default: return lineNumber.map { "\($0)" } ?? "•"
         }
@@ -484,7 +485,7 @@ private struct ReviewPanelDiffLine: Sendable, Identifiable {
     var prefix: String {
         switch kind {
         case .addition: return "+"
-        case .deletion: return "−"
+        case .deletion: return "-"
         case .context: return " "
         case .hunk: return "@"
         case .metadata, .fileHeader: return " "
@@ -811,7 +812,7 @@ private struct ReviewPanelSummaryCard: View {
 
         if deletions > 0 {
             ReviewPanelStatPill(
-                text: "−\(deletions)",
+                text: "-\(deletions)",
                 symbol: "minus",
                 foreground: Color("TextRed"),
                 background: Color("BgRed")
@@ -917,7 +918,7 @@ private struct ReviewPanelFileRow: View {
                         .foregroundStyle(Color("TextGreen"))
                 }
                 if diff.deletions > 0 {
-                    Text("−\(diff.deletions)")
+                    Text("-\(diff.deletions)")
                         .foregroundStyle(Color("TextRed"))
                 }
                 Text("\(diff.hunkCount) \(diff.hunkCount == 1 ? "hunk" : "hunks")")
@@ -1112,7 +1113,7 @@ private struct ReviewPanelFileHeader: View {
                 }
                 if diff.deletions > 0 {
                     ReviewPanelStatPill(
-                        text: "−\(diff.deletions)",
+                        text: "-\(diff.deletions)",
                         symbol: "minus",
                         foreground: Color("TextRed"),
                         background: Color("BgRed")
@@ -1344,84 +1345,17 @@ private struct ReviewPanelTextContent: View {
 }
 
 private struct ReviewPanelRenderedDiffView: View {
-    enum State: Equatable {
-        case preparing
-        case ready
-        case failed(String)
-    }
-
     let attachment: LocalAttachment
     let document: ReviewPanelTextDocument
     let diff: ReviewPanelParsedDiff
 
-    @State private var state: State = .preparing
-
     var body: some View {
-        Group {
-            switch state {
-            case .preparing:
-                ReviewPanelLoadingState()
-            case .ready:
-                VStack(spacing: 0) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "doc.text")
-                        Text("Using the attached single-file patch")
-                        Spacer(minLength: 0)
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Color("BgElevated"))
-
-                    Divider()
-                        .overlay(Color("BorderSecondary"))
-
-                    PierreHost()
-                        .accessibilityIdentifier("reviewPanel.pierreHost")
-                }
-            case .failed:
-                VStack(spacing: 0) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "info.circle")
-                        Text("Rendered preview unavailable. Showing the unified diff.")
-                        Spacer(minLength: 0)
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Color("BgTertiary"))
-
-                    ReviewPanelNativeDiffView(diff: diff)
-                }
-            }
-        }
-        .task(id: attachment.id) {
-            await preparePatch()
-        }
-    }
-
-    @MainActor
-    private func preparePatch() async {
-        guard diff.pierreCompatible else {
-            state = .failed("This patch is not supported by Pierre.")
-            return
-        }
-
-        state = .preparing
-        do {
-            let destination = URL.documentsDirectory.appending(path: "preview.patch")
-            try FileManager.default.createDirectory(
-                at: URL.documentsDirectory,
-                withIntermediateDirectories: true
-            )
-            try Data(document.text.utf8).write(to: destination, options: .atomic)
-            guard !Task.isCancelled else { return }
-            state = .ready
-        } catch {
-            guard !Task.isCancelled else { return }
-            state = .failed(error.localizedDescription)
+        if diff.pierreCompatible {
+            PierreHost(patch: document.text)
+                .id(attachment.id)
+                .accessibilityIdentifier("reviewPanel.pierreHost")
+        } else {
+            ReviewPanelNativeDiffView(diff: diff)
         }
     }
 }
