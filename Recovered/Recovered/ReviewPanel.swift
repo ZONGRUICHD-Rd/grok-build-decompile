@@ -123,7 +123,10 @@ struct ReviewPanel: View {
 
         return attachments.compactMap { attachment in
             let nameMatches = attachment.name.localizedCaseInsensitiveContains(query)
-            let matches = document(for: attachment.id).searchMatches(query: query, limit: 3)
+            var matches: [ReviewPanelSearchMatch] = []
+            if case .text(let text) = document(for: attachment.id) {
+                matches = text.searchMatches(query: query, limit: 3)
+            }
             guard nameMatches || !matches.isEmpty else { return nil }
             return ReviewPanelFileRowModel(attachment: attachment, matches: matches)
         }

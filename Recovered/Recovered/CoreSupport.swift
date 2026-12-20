@@ -120,3 +120,72 @@ struct ComponentBrowser: View {
         }
     }
 }
+
+import PencilKit
+
+struct LocalCamera: UIViewControllerRepresentable {
+    let completion: (UIImage?) -> Void
+    func makeCoordinator() -> Delegate { Delegate(completion) }
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let camera = UIImagePickerController()
+        camera.sourceType = .camera
+        camera.delegate = context.coordinator
+        return camera
+    }
+    func updateUIViewController(_ camera: UIImagePickerController, context: Context) {}
+    final class Delegate: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let completion: (UIImage?) -> Void
+        init(_ completion: @escaping (UIImage?) -> Void) { self.completion = completion }
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { completion(nil) }
+        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey:Any]) {
+            completion(info[.originalImage] as? UIImage)
+        }
+    }
+}
+
+struct DrawingLayer: UIViewRepresentable {
+    let canvas: PKCanvasView
+    func makeUIView(context: Context) -> PKCanvasView {
+        canvas.drawingPolicy = .anyInput
+        canvas.backgroundColor = .clear
+        canvas.isOpaque = false
+        canvas.isScrollEnabled = false
+        canvas.tool = PKInkingTool(.pen, color: .systemRed, width: 4)
+        return canvas
+    }
+    func updateUIView(_ uiView: PKCanvasView, context: Context) {}
+}
+
+struct MarkupView: View {
+    let source: UIImage
+    let save: (Data) -> Void
+    @State private var canvas = PKCanvasView()
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Image(uiImage: source).resizable().scaledToFit()
+                .overlay { DrawingLayer(canvas: canvas) }
+                .navigationTitle("Markup")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                    ToolbarItemGroup(placement: .primaryAction) {
+                        Button { canvas.drawing = PKDrawing() } label: { Image(systemName: "trash") }
+                        Button("Done") {
+                            guard canvas.bounds.width > 0 else { return }
+                            let rect = CGRect(origin: .zero, size: source.size)
+                            let ink = canvas.drawing.image(from: canvas.bounds, scale: source.size.width / canvas.bounds.width)
+                            let format = UIGraphicsImageRendererFormat()
+                            format.scale = 1
+                            save(UIGraphicsImageRenderer(size: source.size, format: format).pngData { _ in
+                                source.draw(in: rect)
+                                ink.draw(in: rect)
+                            })
+                            dismiss()
+                        }
+                    }
+                }
+        }
+    }
+}

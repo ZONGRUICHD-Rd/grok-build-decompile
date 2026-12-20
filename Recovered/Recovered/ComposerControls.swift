@@ -28,7 +28,17 @@ struct ComposerControls: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .onAppear(perform: applyInitialValues)
+        .onAppear {
+            applyInitialValues()
+            #if targetEnvironment(simulator) && DEBUG
+            switch ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] {
+            case "model": present(.model)
+            case "runtime": present(.runtime)
+            case "usage": present(.usage)
+            default: break
+            }
+            #endif
+        }
         .sheet(item: $activeSheet) { destination in
             switch destination {
             case .model:

@@ -53,6 +53,8 @@
 			<string>AppIcon-Light</string>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to attach to a local message.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record speech when you start dictation.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

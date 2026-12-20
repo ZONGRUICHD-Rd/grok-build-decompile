@@ -13,7 +13,7 @@ xcodebuild -project Recovered.xcodeproj -scheme Recovered -configuration Debug \
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" SimBuild/Build/Products/Debug-iphonesimulator/Recovered.app
 app=dev.zongruichd.Recovered
-for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation}; do
+for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation context commands model runtime usage voice}; do
   style=light
   if [[ "$screen" == dark ]]; then style=dark; fi
   xcrun simctl ui "$device" appearance "$style"

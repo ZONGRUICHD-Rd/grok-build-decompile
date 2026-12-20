@@ -452,6 +452,8 @@ private struct CoreComposer: View {
     @State private var context = false
     @State private var voice = false
     @State private var commands = false
+    @State private var camera = false
+    @State private var markup: LocalAttachment?
 
     init(agent: PreviewAgent, floating: Bool, submit: @escaping () -> Void) {
         self.agent = agent
@@ -508,18 +510,56 @@ private struct CoreComposer: View {
         .sheet(isPresented: $context) {
             NavigationStack {
                 List(Projection.actions, id: \.index) { action in
-                    Button { files.choose(action.key) } label: {
+                    if action.key == "mcpServer" {
+                        NavigationLink("MCP Servers") {
+                            ContentUnavailableView("No MCP Servers", systemImage: "server.rack",
+                                description: Text("Connect a computer to view its available tools."))
+                                .navigationTitle("MCP Servers")
+                        }
+                    } else {
+                    Button {
+                        if action.key == "camera" { camera = true } else { files.choose(action.key) }
+                    } label: {
                         HStack(spacing: 14) {
                             Text(verbatim: action.glyph).font(.custom("CursorIcons16-Regular", size: 20))
                                 .accessibilityHidden(true)
                             Text(action.title)
                         }
-                    }.disabled(!["allPhotos", "videos", "files"].contains(action.key))
+                    }.disabled(action.key == "camera" && !UIImagePickerController.isSourceTypeAvailable(.camera))
+                    }
                 }
                 .navigationTitle("Context").navigationBarTitleDisplayMode(.inline)
                 .toolbar { Button("Close") { context = false }.accessibilityIdentifier("contextSheet.close") }
             }
+            .fullScreenCover(isPresented: $camera) {
+                LocalCamera { image in
+                    camera = false
+                    if let image { files.paste([image]); context = false }
+                }.ignoresSafeArea()
+            }
             .modifier(AttachmentPickerAdapter(files: files)).presentationDetents([.medium, .large])
+        }
+        .onAppear {
+            #if targetEnvironment(simulator) && DEBUG
+            switch ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] {
+            case "voice": voice = true
+            case "context": context = true
+            case "commands": commands = true
+            default: break
+            }
+            #endif
+        }
+        .sheet(item: $markup) { item in
+            if let source = UIImage(contentsOfFile: item.url.path) {
+                MarkupView(source: source) { png in
+                    if let replacement = try? LocalAttachment(png: png) {
+                        files.append(replacement)
+                        files.remove(item)
+                    }
+                }
+            } else {
+                ContentUnavailableView("Unable to open image", systemImage: "photo")
+            }
         }
         .sheet(isPresented: $voice) { VoicePanel(draft: $agent.draft) }
         .sheet(isPresented: $commands) { CommandPicker(draft: $agent.draft) }
@@ -539,6 +579,10 @@ private struct CoreComposer: View {
                                 }
                             }.frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 12))
                         }.accessibilityLabel(item.name)
+                        .contextMenu {
+                            if item.isImage { Button("Markup", systemImage: "pencil.tip") { markup = item } }
+                            ShareLink(item: item.url)
+                        }
                         Button { files.remove(item) } label: {
                             Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette)
                                 .foregroundStyle(.white, .black.opacity(0.7)).padding(3)

@@ -57,6 +57,7 @@ final class LocalFiles: ObservableObject {
     @Published var photos = false
     @Published var documents = false
     @Published var videos = false
+    @Published var screenshots = false
     @Published var previewURL: URL?
 
     func paste(_ images: [UIImage]) {
@@ -76,7 +77,8 @@ final class LocalFiles: ObservableObject {
     func choose(_ action: String) {
         switch action {
         case "files": documents = true
-        case "videos", "allPhotos":
+        case "videos", "allPhotos", "screenshots":
+            screenshots = action == "screenshots"
             videos = action == "videos"
             photos = true
         default: break
@@ -186,7 +188,7 @@ struct AttachmentPickerAdapter: ViewModifier {
     func body(content: Content) -> some View {
         content
             .photosPicker(isPresented: $files.photos, selection: $picks,
-                          matching: files.videos ? .videos : .images)
+                          matching: files.screenshots ? .screenshots : (files.videos ? .videos : .images))
             .onChange(of: picks) { _, selection in
                 guard !selection.isEmpty else { return }
                 picks = []
