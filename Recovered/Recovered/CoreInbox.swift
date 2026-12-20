@@ -14,6 +14,7 @@ private final class PreviewAgent: ObservableObject, Identifiable {
     let id = UUID()
     let files = LocalFiles()
     @Published var name = ""
+    @Published var sideChats: [PreviewAgent] = []
     @Published var plan = ""
     @Published var followups: [String] = []
     @Published var mode = "Ask"
@@ -95,13 +96,17 @@ struct CoreInbox: View {
         guard !didCapture, let state = ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] else { return }
         didCapture = true
         switch state {
+        case "search": sheet = .search
+        case "components": sheet = .components
+        case "customize": sheet = .customize
         case "workspace": sheet = .workspace
         case "profile": sheet = .profile
         case "intro": sheet = .introduction
-        case "conversation", "agents", "review", "details":
+        case "conversation", "agents", "review", "details", "side":
             let agent = PreviewAgent()
             agent.draft = "Review the changes to the SwiftUI layout and summarize the remaining work."
             agent.submit()
+            agent.plan = "- [x] Inspect the layout\n- [ ] Check the changes"
             agents = [agent]
             if state != "agents" { path = [.chat(agent.id)] }
         case "computer": demo = true; path = [.computer]
@@ -386,6 +391,12 @@ private struct CoreConversation: View {
     @ObservedObject var agent: PreviewAgent
     @State private var preview: URL?
     @State private var review = false
+    @State private var details = false
+    @State private var sideChats = false
+    @State private var expanded: PreviewTurn?
+    @State private var rename = false
+    @State private var proposed = ""
+    @AppStorage("accountPanel.preferences.autoScroll") private var autoScroll = true
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -400,15 +411,31 @@ private struct CoreConversation: View {
                                     Label(item.name, systemImage: "paperclip").lineLimit(1)
                                 }
                             }
-                            if !turn.text.isEmpty { Text(turn.text).textSelection(.enabled) }
+                            if !turn.text.isEmpty {
+                                Text(turn.text).lineLimit(12).textSelection(.enabled)
+                                if turn.text.count > 450 || turn.text.filter({ $0 == "\n" }).count > 10 {
+                                    Button("Show full message") { expanded = turn }
+                                        .font(.footnote.weight(.medium)).accessibilityIdentifier("chat.userMessageShowFull")
+                                }
+                            }
                         }
                         .padding(14).background(Color("BgElevated"), in: RoundedRectangle(cornerRadius: 18))
                         .padding(.leading, 36).id(turn.id)
+                        .contextMenu {
+                            if !turn.text.isEmpty {
+                                Button("Select Text", systemImage: "selection.pin.in.out") { expanded = turn }
+                                Button("Copy", systemImage: "doc.on.doc") { UIPasteboard.general.string = turn.text }
+                                Button("Add to Plan", systemImage: "list.bullet") {
+                                    agent.plan += (agent.plan.isEmpty ? "" : "\n") + "- [ ] " + turn.text
+                                }
+                                ShareLink(item: turn.text)
+                            }
+                        }
                     }
                 }.padding()
             }
             .onChange(of: agent.turns.count, initial: true) { _, _ in
-                if let last = agent.turns.last { proxy.scrollTo(last.id, anchor: .bottom) }
+                if autoScroll, let last = agent.turns.last { proxy.scrollTo(last.id, anchor: .bottom) }
             }
         }
         .overlay {
@@ -425,6 +452,36 @@ private struct CoreConversation: View {
             CoreComposer(agent: agent, floating: false) { agent.submit() }
         }
         .quickLookPreview($preview)
+        .alert("Rename Agent", isPresented: $rename) {
+            TextField("Name", text: $proposed).accessibilityIdentifier("agentMetadata.rename.name")
+            Button("Rename") { agent.name = proposed.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .accessibilityIdentifier("agentMetadata.rename.confirm")
+            Button("Cancel", role: .cancel) {}.accessibilityIdentifier("agentMetadata.rename.cancel")
+        }
+        .sheet(item: $expanded) { turn in
+            NavigationStack {
+                ScrollView {
+                    Text(turn.text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding()
+                }
+                .navigationTitle("Message").navigationBarTitleDisplayMode(.inline)
+                .toolbar { Button("Done") { expanded = nil }.accessibilityIdentifier("chat.userMessageFullText.done") }
+            }.accessibilityIdentifier("chat.userMessageFullText.sheet")
+        }
+        .sheet(isPresented: $sideChats) { SideChatList(parent: agent) }
+        .navigationDestination(isPresented: $details) {
+            AgentDetails(title: agent.title, messages: agent.turns.map { $0.text },
+                         plan: $agent.plan, followups: $agent.followups)
+        }
+        .onAppear {
+            #if targetEnvironment(simulator) && DEBUG
+            switch ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] {
+            case "review": review = true
+            case "details": details = true
+            case "side": sideChats = true
+            default: break
+            }
+            #endif
+        }
         .sheet(isPresented: $review) {
             ReviewPanel(attachments: agent.turns.flatMap { $0.attachments })
                 .presentationDragIndicator(.visible)
@@ -434,12 +491,44 @@ private struct CoreConversation: View {
                 Button { review = true } label: {
                     Image(systemName: "doc.text.magnifyingglass")
                 }.accessibilityLabel("Review changes")
-                NavigationLink {
-                    AgentDetails(title: agent.title, messages: agent.turns.map { $0.text },
-                                 plan: $agent.plan, followups: $agent.followups)
-                } label: { Image(systemName: "ellipsis") }.accessibilityLabel("Agent details")
+                Menu {
+                    Button("Agent Details", systemImage: "info.circle") { details = true }
+                    Button("Side Chats", systemImage: "bubble.left.and.bubble.right") { sideChats = true }
+                    Button("Rename Agent", systemImage: "pencil") { proposed = agent.title; rename = true }
+                } label: { Image(systemName: "ellipsis") }.accessibilityIdentifier("chat.menu")
             }
         }
+    }
+}
+
+@MainActor
+private struct SideChatList: View {
+    @ObservedObject var parent: PreviewAgent
+    @Environment(\.dismiss) private var dismiss
+    @State private var path: [UUID] = []
+    var body: some View {
+        NavigationStack(path: $path) {
+            List {
+                Button {
+                    let child = PreviewAgent()
+                    child.workspace = parent.workspace
+                    child.runtime = parent.runtime
+                    parent.sideChats.insert(child, at: 0)
+                    path.append(child.id)
+                } label: { Label("New Side Chat", systemImage: "plus") }
+                    .accessibilityIdentifier("sideChats.new")
+                ForEach(parent.sideChats) { child in
+                    NavigationLink(child.title, value: child.id)
+                }.onDelete { parent.sideChats.remove(atOffsets: $0) }
+            }
+            .navigationTitle("Side Chats")
+            .navigationDestination(for: UUID.self) { id in
+                if let child = parent.sideChats.first(where: { $0.id == id }) {
+                    CoreConversation(agent: child).id(id)
+                }
+            }
+            .toolbar { Button("Done") { dismiss() } }
+        }.accessibilityIdentifier("sideChats.sheet")
     }
 }
 

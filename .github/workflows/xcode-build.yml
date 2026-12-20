@@ -61,6 +61,10 @@ jobs:
 
 
   preview:
+    strategy:
+      fail-fast: false
+      matrix:
+        form: [iPhone, iPad]
     permissions:
       contents: read
     runs-on: macos-26
@@ -72,10 +76,14 @@ jobs:
           xcode-version: '26.6.0'
       - name: Render simulator states
         working-directory: Recovered
-        run: bash capture.sh
+        env:
+          FORM: ${{ matrix.form }}
+        run: |
+          if [[ "$FORM" == iPad ]]; then export SCREENS="inbox agents conversation profile workspace"; fi
+          bash capture.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: simulator-preview
+          name: simulator-preview-${{ matrix.form }}
           path: Recovered/Captures
           if-no-files-found: error

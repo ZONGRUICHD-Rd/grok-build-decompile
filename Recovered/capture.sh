@@ -3,9 +3,9 @@ set -euxo pipefail
 cd "$(dirname "$0")"
 mkdir -p Captures
 xcrun simctl list devices available
-device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
+device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys,os
 devices=json.load(sys.stdin)["devices"]
-print(next(d["udid"] for k in sorted(devices, reverse=True) if "iOS-26" in k for d in devices[k] if d["name"].startswith("iPhone") and "Max" not in d["name"]))')
+print(next(d["udid"] for k in sorted(devices, reverse=True) if "iOS-26" in k for d in devices[k] if d["name"].startswith(os.getenv("FORM","iPhone")) and "Max" not in d["name"]))')
 xcrun simctl boot "$device" || true
 xcodebuild -project Recovered.xcodeproj -scheme Recovered -configuration Debug \
   -destination "generic/platform=iOS Simulator" ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES -derivedDataPath SimBuild \
@@ -13,7 +13,7 @@ xcodebuild -project Recovered.xcodeproj -scheme Recovered -configuration Debug \
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" SimBuild/Build/Products/Debug-iphonesimulator/Recovered.app
 app=dev.zongruichd.Recovered
-for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation context commands model runtime usage voice}; do
+for screen in ${SCREENS:-inbox dark agents profile workspace intro computer trust conversation context commands model runtime usage voice review details side search customize components}; do
   style=light
   if [[ "$screen" == dark ]]; then style=dark; fi
   xcrun simctl ui "$device" appearance "$style"
