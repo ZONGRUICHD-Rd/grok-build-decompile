@@ -39,16 +39,17 @@ private final class PreviewAgent: ObservableObject, Identifiable {
 }
 
 private enum CoreRoute: Hashable {
-    case all, status(AgentGroup), project(String), workspace(String), pinned, archived, computer, chat(UUID)
+    case all, status(AgentGroup), project(String), workspace(String), pinned, archived, computer, chat(UUID), remoteChat(String)
 }
 
 private enum CoreSheet: String, Identifiable {
-    case search, profile, trust, workspace, newWorkspace, newProject, customize, introduction, components
+    case search, profile, trust, login, workspace, newWorkspace, newProject, customize, introduction, components
     var id: String { rawValue }
 }
 
 @MainActor
 struct CoreInbox: View {
+    @StateObject private var remote = RemoteControlService.shared
     @State private var path: [CoreRoute] = []
     @State private var agents: [PreviewAgent] = InboxContent.initialAgents()
     @State private var folded: Set<AgentGroup> = []
@@ -94,6 +95,7 @@ struct CoreInbox: View {
         }
         .preferredColorScheme(appearance == "system" ? nil : (appearance == "dark" ? .dark : .light))
         .onAppear { captureState() }
+        .task { await remote.refresh() }
         #if targetEnvironment(simulator) && DEBUG
         .task {
             guard let state = ProcessInfo.processInfo.environment["RECOVER_CAPTURE"] else { return }
@@ -149,6 +151,12 @@ struct CoreInbox: View {
                 case .chat(let id):
                     if let agent = agents.first(where: { $0.id == id }) {
                         CoreConversation(agent: agent).id(id)
+                    }
+                case .remoteChat(let id):
+                    if let session = remote.sessions.first(where: { $0.id == id }) {
+                        RemoteSessionConversation(session: session, service: remote)
+                    } else {
+                        ContentUnavailableView("Session Unavailable", systemImage: "network.slash")
                     }
                 }
             }
@@ -234,6 +242,9 @@ struct CoreInbox: View {
     }
 
     @ViewBuilder private var computer: some View {
+        if remote.isAuthenticated {
+            RemoteComputerView(service: remote)
+        } else {
         Group {
             if offline {
                 ContentUnavailableView {
@@ -257,6 +268,7 @@ struct CoreInbox: View {
                 } label: { Image(systemName: "ellipsis") }
             }
         }
+        }
     }
 
     @ViewBuilder private func sheetBody(_ choice: CoreSheet) -> some View {
@@ -278,10 +290,11 @@ struct CoreInbox: View {
         case .newProject, .newWorkspace: EmptyView()
         case .introduction:
             RemoteWelcome {
-                demo = true
                 showRemote = true
-                sheet = .trust
+                sheet = .login
             }
+        case .login:
+            RemoteLoginView(service: remote) { sheet = nil }
         case .components:
             ComponentBrowser()
         case .customize:
@@ -319,6 +332,7 @@ struct CoreInbox: View {
 @MainActor
 private struct CoreConversation: View {
     @ObservedObject var agent: PreviewAgent
+    var submitOverride: (() -> Void)?
     @State private var preview: URL?
     @State private var review = false
     @State private var details = false
@@ -327,6 +341,11 @@ private struct CoreConversation: View {
     @State private var rename = false
     @State private var proposed = ""
     @AppStorage("accountPanel.preferences.autoScroll") private var autoScroll = true
+
+    init(agent: PreviewAgent, submitOverride: (() -> Void)? = nil) {
+        _agent = ObservedObject(wrappedValue: agent)
+        self.submitOverride = submitOverride
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -379,7 +398,7 @@ private struct CoreConversation: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(agent.title).navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
-            CoreComposer(agent: agent, floating: false) { agent.submit() }
+            CoreComposer(agent: agent, floating: false) { submitOverride?() ?? agent.submit() }
         }
         .quickLookPreview($preview)
         .alert("Rename Agent", isPresented: $rename) {
@@ -427,6 +446,170 @@ private struct CoreConversation: View {
                     Button("Rename Agent", systemImage: "pencil") { proposed = agent.title; rename = true }
                 } label: { Image(systemName: "ellipsis") }.accessibilityIdentifier("chat.menu")
             }
+        }
+    }
+}
+
+private struct RemoteLoginView: View {
+    @ObservedObject var service: RemoteControlService
+    let onDone: () -> Void
+    @State private var serverURL = "https://aga.zongtech.xyz"
+    @State private var email = ""
+    @State private var password = ""
+    @State private var signingIn = false
+
+    var body: some View {
+        Form {
+            Section("Agents Anywhere") {
+                TextField("Server URL", text: $serverURL)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                    .autocorrectionDisabled()
+                TextField("Email", text: $email)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.emailAddress)
+                    .autocorrectionDisabled()
+                SecureField("Password", text: $password)
+            }
+            Section {
+                Button {
+                    signingIn = true
+                    Task {
+                        let success = await service.login(serverURL: serverURL, email: email, password: password)
+                        signingIn = false
+                        if success { onDone() }
+                    }
+                } label: {
+                    HStack {
+                        Text("Connect to Computer")
+                        Spacer()
+                        if signingIn { ProgressView() }
+                    }
+                }
+                .disabled(signingIn || email.isEmpty || password.isEmpty)
+            }
+            if let error = service.lastError {
+                Section { Text(error).foregroundStyle(.red) }
+            }
+            Section {
+                Text("The phone connects to the Agents Anywhere relay. Model execution remains on the paired computer.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Pair with Your Computer")
+        .onAppear { serverURL = service.baseURL }
+    }
+}
+
+private struct RemoteComputerView: View {
+    @ObservedObject var service: RemoteControlService
+
+    private var activeConnector: RemoteConnector? {
+        service.connectors.first { $0.status == "online" } ?? service.connectors.first
+    }
+
+    var body: some View {
+        Group {
+            if let connector = activeConnector {
+                List {
+                    Section {
+                        HStack(spacing: 12) {
+                            Image(systemName: "laptopcomputer")
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(connector.name)
+                                Text(connector.status == "online" ? "Online" : "Offline")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Circle().fill(connector.status == "online" ? .green : .secondary).frame(width: 8, height: 8)
+                        }
+                    }
+                    Section("Agents") {
+                        ForEach(service.sessions.filter { $0.connectorID == connector.id }) { session in
+                            NavigationLink(value: CoreRoute.remoteChat(session.id)) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(session.title).lineLimit(1)
+                                    Text("\(session.runtime) · \(session.status)")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                }
+                .overlay {
+                    if service.sessions.filter({ $0.connectorID == connector.id }).isEmpty {
+                        ContentUnavailableView("No Agents", systemImage: "bubble.left")
+                    }
+                }
+            } else {
+                ContentUnavailableView("No Computers Yet", systemImage: "laptopcomputer")
+            }
+        }
+        .navigationTitle(activeConnector?.name ?? "Remote Control")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { Task { await service.refresh() } } label: { Image(systemName: "arrow.clockwise") }
+                    .accessibilityIdentifier("remoteControl.sessions.retry")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Sign Out") { service.logout() }
+            }
+        }
+        .task { await service.refresh() }
+        .accessibilityIdentifier("remoteControl.sessions.list")
+    }
+}
+
+private struct RemoteSessionConversation: View {
+    let session: RemoteSession
+    @ObservedObject var service: RemoteControlService
+    @StateObject private var agent: PreviewAgent
+    @State private var loading = false
+    @State private var error: String?
+
+    init(session: RemoteSession, service: RemoteControlService) {
+        self.session = session
+        self.service = service
+        let preview = PreviewAgent()
+        preview.name = session.title
+        preview.workspace = session.cwd
+        _agent = StateObject(wrappedValue: preview)
+    }
+
+    var body: some View {
+        CoreConversation(agent: agent) {
+            let text = agent.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else { return }
+            agent.submit()
+            Task {
+                do {
+                    try await service.sendMessage(sessionID: session.id, content: text)
+                    await loadTimeline()
+                } catch { error = error.localizedDescription }
+            }
+        }
+        .task { await loadTimeline() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { Task { try? await service.interrupt(sessionID: session.id) } } label: {
+                    Image(systemName: "stop.circle")
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Take Over") { Task { try? await service.setTakeover(sessionID: session.id, enabled: true) } }
+            }
+        }
+        .alert("Remote Control Error", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(error ?? "") }
+    }
+
+    private func loadTimeline() async {
+        guard !loading else { return }
+        loading = true
+        defer { loading = false }
+        if let timeline = try? await service.timeline(for: session.id) {
+            agent.turns = timeline.map { PreviewTurn(text: $0.text, attachments: []) }
         }
     }
 }
