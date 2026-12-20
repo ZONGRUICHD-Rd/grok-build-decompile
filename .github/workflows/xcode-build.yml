@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        form: [iPhone, iPad]
+        form: [iPhone]
     permissions:
       contents: read
     runs-on: macos-26
@@ -79,7 +79,6 @@ jobs:
         env:
           FORM: ${{ matrix.form }}
         run: |
-          if [[ "$FORM" == iPad ]]; then export SCREENS="dark all-agents"; fi
           bash capture.sh
       - uses: actions/upload-artifact@v4
         if: always()
